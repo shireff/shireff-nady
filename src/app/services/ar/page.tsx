@@ -98,7 +98,7 @@ export default function ServicesArPage() {
             href="/contact"
             className="px-8 py-4 rounded-xl bg-blue-500 text-white text-xs font-black uppercase tracking-[0.2em] hover:bg-blue-400 transition-colors"
           >
-            كلّمني عن المشروع
+            اطلب مراجعة مجانية
           </Link>
           <Link
             href="/services"
@@ -132,6 +132,20 @@ export default function ServicesArPage() {
             </p>
           </div>
         ))}
+      </div>
+
+      <div className="glass-card p-6 md:p-10 rounded-2xl border border-blue-500/30 space-y-4">
+        <h2 className="text-2xl md:text-3xl font-black tracking-tight text-foreground">مش متأكد محتاج أنهي عرض؟</h2>
+        <p className="text-zinc-500 font-medium leading-relaxed">
+          ابدأ بمراجعة مجانية. أبص على الريبو أو الموقع بتاعك 30 دقيقة وأقولك أهم 3 حاجات أنا هصلحها الأول، وليه.
+          من غير فلوس ومن غير التزام، واحدة لكل شركة.
+        </p>
+        <Link
+          href="/contact"
+          className="inline-block px-6 py-3 rounded-xl bg-blue-500 text-white text-xs font-black uppercase tracking-[0.2em] hover:bg-blue-400 transition-colors"
+        >
+          اطلب المراجعة المجانية
+        </Link>
       </div>
 
       <div className="space-y-8">
