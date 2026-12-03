@@ -137,7 +137,7 @@ export default function ServicesArPage() {
       <div className="glass-card p-6 md:p-10 rounded-2xl border border-blue-500/30 space-y-4">
         <h2 className="text-2xl md:text-3xl font-black tracking-tight text-foreground">مش متأكد محتاج أنهي عرض؟</h2>
         <p className="text-zinc-500 font-medium leading-relaxed">
-          ابدأ بمراجعة مجانية. أبص على الريبو أو الموقع بتاعك 30 دقيقة وأقولك أهم 3 حاجات أنا هصلحها الأول، وليه.
+          ابدأ بمراجعة مجانية. أبص على الريبو أو الموقع بتاعك 20 دقيقة وأقولك أهم 3 حاجات أنا هصلحها الأول، وليه.
           من غير فلوس ومن غير التزام، واحدة لكل شركة.
         </p>
         <Link
