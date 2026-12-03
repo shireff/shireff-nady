@@ -137,7 +137,7 @@ export default function ServicesPage() {
       <div className="glass-card p-6 md:p-10 rounded-2xl border border-blue-500/30 space-y-4">
         <h2 className="text-2xl md:text-3xl font-black tracking-tight text-foreground">Not sure which one you need?</h2>
         <p className="text-zinc-500 font-medium leading-relaxed">
-          Start with a free review. I look at your repo or your live site for 30 minutes and tell you the three things
+          Start with a free review. I look at your repo or your live site for 20 minutes and tell you the three things
           I would fix first, and why. No charge, no obligation, one per company.
         </p>
         <Link
