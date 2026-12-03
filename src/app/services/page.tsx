@@ -98,7 +98,7 @@ export default function ServicesPage() {
             href="/contact"
             className="px-8 py-4 rounded-xl bg-blue-500 text-white text-xs font-black uppercase tracking-[0.2em] hover:bg-blue-400 transition-colors"
           >
-            Tell me about the project
+            Get a free review
           </Link>
           <Link
             href="/services/ar"
@@ -132,6 +132,20 @@ export default function ServicesPage() {
             </p>
           </div>
         ))}
+      </div>
+
+      <div className="glass-card p-6 md:p-10 rounded-2xl border border-blue-500/30 space-y-4">
+        <h2 className="text-2xl md:text-3xl font-black tracking-tight text-foreground">Not sure which one you need?</h2>
+        <p className="text-zinc-500 font-medium leading-relaxed">
+          Start with a free review. I look at your repo or your live site for 30 minutes and tell you the three things
+          I would fix first, and why. No charge, no obligation, one per company.
+        </p>
+        <Link
+          href="/contact"
+          className="inline-block px-6 py-3 rounded-xl bg-blue-500 text-white text-xs font-black uppercase tracking-[0.2em] hover:bg-blue-400 transition-colors"
+        >
+          Ask for the free review
+        </Link>
       </div>
 
       <div className="space-y-8">
