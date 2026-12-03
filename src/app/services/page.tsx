@@ -19,7 +19,7 @@ const offers = [
       'A fix plan split by week, so you can hand it to whoever does the work',
     ],
     fit: 'Your app is slow, tangled, or hard to extend, and nobody can say where the time goes.',
-    price: 'Fixed price per project',
+    price: 'From $900',
   },
   {
     n: '02',
@@ -31,7 +31,7 @@ const offers = [
       'A status note twice a week and a written handover at the end',
     ],
     fit: 'You know what you need built and you need a senior to build it properly, now.',
-    price: 'Project price per sprint',
+    price: 'From $3,600 per sprint',
   },
   {
     n: '03',
@@ -43,7 +43,7 @@ const offers = [
       'Features shipped in your team rhythm, not in a queue',
     ],
     fit: 'You have a product team and no senior frontend to own the decisions.',
-    price: 'Monthly',
+    price: '$4,800 a month',
   },
   {
     n: '04',
@@ -55,7 +55,7 @@ const offers = [
       'Tested in Arabic and English before handover',
     ],
     fit: 'You are shipping to Egypt, the Gulf or any Arabic-speaking market, and the current Arabic version feels like an afterthought.',
-    price: 'Priced above the other offers',
+    price: '+15% on any offer',
   },
 ];
 
@@ -90,7 +90,7 @@ export default function ServicesPage() {
           DONE PROPERLY.
         </h1>
         <p className="text-zinc-500 text-lg md:text-xl max-w-2xl mx-auto font-medium">
-          I am Shireff, a senior frontend engineer working in React, Next.js and TypeScript. Four kinds of work,
+          I am Shireff, a senior frontend engineer with 5+ years in production frontend, working in React, Next.js and TypeScript. Four kinds of work,
           each with a written scope before it starts.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
@@ -150,7 +150,7 @@ export default function ServicesPage() {
       <div className="glass-card p-6 md:p-10 rounded-2xl border border-glass-border space-y-6">
         <h2 className="text-2xl md:text-3xl font-black tracking-tight text-foreground">Why me</h2>
         <p className="text-zinc-500 font-medium leading-relaxed">
-          Senior frontend engineer at Appy since November 2022, where I own the frontend decisions for the product:
+          Senior frontend engineer with 5+ years in production frontend. At Appy since November 2022, where I own the frontend decisions for the product:
           rendering strategy, tooling and code standards. Before that, frontend engineer and technical mentor at
           Instant, where I taught React to more than 80 developers and reviewed more than 50 projects.
         </p>
