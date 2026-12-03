@@ -19,7 +19,7 @@ const offers = [
       'خطة إصلاح مقسمة على أسابيع، تسلمها للي هينفذ',
     ],
     fit: 'تطبيقك بطيء أو متلخبط أو صعب يتطور، ومحدش عارف الوقت بيروح فين.',
-    price: 'سعر ثابت للمشروع',
+    price: 'من $900',
   },
   {
     n: '02',
@@ -31,7 +31,7 @@ const offers = [
       'ملاحظة حالة مرتين في الأسبوع وتسليم مكتوب في الآخر',
     ],
     fit: 'عارف إنت عايز تبني إيه، ومحتاج senior يبنيه صح، دلوقتي.',
-    price: 'سعر مشروع للسبرينت',
+    price: 'من $3,600 للسبرينت',
   },
   {
     n: '03',
@@ -43,7 +43,7 @@ const offers = [
       'ميزات بتطلع بإيقاع فريقك، مش في طابور',
     ],
     fit: 'عندك فريق منتج ومفيش senior frontend يشيل القرارات.',
-    price: 'شهري',
+    price: '$4,800 شهريا',
   },
   {
     n: '04',
@@ -55,7 +55,7 @@ const offers = [
       'اختبار بالعربي والإنجليزي قبل التسليم',
     ],
     fit: 'بتنزل مصر أو الخليج أو أي سوق عربي، والنسخة العربية الحالية حاسس إنها زيادة.',
-    price: 'سعر أعلى من باقي العروض',
+    price: '+15% فوق أي عرض',
   },
 ];
 
@@ -90,7 +90,7 @@ export default function ServicesArPage() {
           متعمل صح.
         </h1>
         <p className="text-zinc-500 text-lg md:text-xl max-w-2xl mx-auto font-medium">
-          أنا شريف، مهندس frontend senior بشتغل بـ React وNext.js وTypeScript. أربع أنواع شغل، وكل واحد ليه scope
+          أنا شريف، مهندس frontend senior بخبرة أكتر من 5 سنين، بشتغل بـ React وNext.js وTypeScript. أربع أنواع شغل، وكل واحد ليه scope
           مكتوب قبل ما يبدأ.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
@@ -150,7 +150,7 @@ export default function ServicesArPage() {
       <div className="glass-card p-6 md:p-10 rounded-2xl border border-glass-border space-y-6">
         <h2 className="text-2xl md:text-3xl font-black tracking-tight text-foreground">ليه أنا</h2>
         <p className="text-zinc-500 font-medium leading-relaxed">
-          مهندس frontend senior في Appy من نوفمبر 2022، ومسؤول عن قرارات الـ frontend للمنتج: استراتيجية الـ rendering
+          مهندس frontend senior بخبرة أكتر من 5 سنين. في Appy من نوفمبر 2022، ومسؤول عن قرارات الـ frontend للمنتج: استراتيجية الـ rendering
           والـ tooling ومعايير الكود. قبل كده مهندس frontend وmentor في Instant، درّست React لأكتر من 80 مطور وراجعت
           أكتر من 50 مشروع.
         </p>
