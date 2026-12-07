@@ -19,7 +19,6 @@ const offers = [
       'خطة إصلاح مقسمة على أسابيع، تسلمها للي هينفذ',
     ],
     fit: 'تطبيقك بطيء أو متلخبط أو صعب يتطور، ومحدش عارف الوقت بيروح فين.',
-    price: 'من $900',
   },
   {
     n: '02',
@@ -31,7 +30,6 @@ const offers = [
       'ملاحظة حالة مرتين في الأسبوع وتسليم مكتوب في الآخر',
     ],
     fit: 'عارف إنت عايز تبني إيه، ومحتاج senior يبنيه صح، دلوقتي.',
-    price: 'من $3,600 للسبرينت',
   },
   {
     n: '03',
@@ -43,7 +41,6 @@ const offers = [
       'ميزات بتطلع بإيقاع فريقك، مش في طابور',
     ],
     fit: 'عندك فريق منتج ومفيش senior frontend يشيل القرارات.',
-    price: '$4,800 شهريا',
   },
   {
     n: '04',
@@ -55,7 +52,6 @@ const offers = [
       'اختبار بالعربي والإنجليزي قبل التسليم',
     ],
     fit: 'بتنزل مصر أو الخليج أو أي سوق عربي، والنسخة العربية الحالية حاسس إنها زيادة.',
-    price: '+15% فوق أي عرض',
   },
 ];
 
@@ -114,7 +110,6 @@ export default function ServicesArPage() {
           <div key={offer.n} className="glass-card p-6 md:p-10 rounded-2xl border border-glass-border space-y-5">
             <div className="flex items-baseline justify-between gap-4">
               <span className="text-blue-400 text-xs font-black tracking-[0.3em]">{offer.n}</span>
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500">{offer.price}</span>
             </div>
             <h2 className="text-2xl md:text-3xl font-black tracking-tight text-foreground">{offer.title}</h2>
             <p className="text-zinc-500 font-medium leading-relaxed">{offer.lead}</p>
