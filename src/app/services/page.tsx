@@ -19,7 +19,6 @@ const offers = [
       'A fix plan split by week, so you can hand it to whoever does the work',
     ],
     fit: 'Your app is slow, tangled, or hard to extend, and nobody can say where the time goes.',
-    price: 'From $900',
   },
   {
     n: '02',
@@ -31,7 +30,6 @@ const offers = [
       'A status note twice a week and a written handover at the end',
     ],
     fit: 'You know what you need built and you need a senior to build it properly, now.',
-    price: 'From $3,600 per sprint',
   },
   {
     n: '03',
@@ -43,7 +41,6 @@ const offers = [
       'Features shipped in your team rhythm, not in a queue',
     ],
     fit: 'You have a product team and no senior frontend to own the decisions.',
-    price: '$4,800 a month',
   },
   {
     n: '04',
@@ -55,7 +52,6 @@ const offers = [
       'Tested in Arabic and English before handover',
     ],
     fit: 'You are shipping to Egypt, the Gulf or any Arabic-speaking market, and the current Arabic version feels like an afterthought.',
-    price: '+15% on any offer',
   },
 ];
 
@@ -114,7 +110,6 @@ export default function ServicesPage() {
           <div key={offer.n} className="glass-card p-6 md:p-10 rounded-2xl border border-glass-border space-y-5">
             <div className="flex items-baseline justify-between gap-4">
               <span className="text-blue-400 text-xs font-black tracking-[0.3em]">{offer.n}</span>
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500">{offer.price}</span>
             </div>
             <h2 className="text-2xl md:text-3xl font-black tracking-tight text-foreground">{offer.title}</h2>
             <p className="text-zinc-500 font-medium leading-relaxed">{offer.lead}</p>
