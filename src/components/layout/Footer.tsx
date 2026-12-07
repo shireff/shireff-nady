@@ -38,6 +38,14 @@ export default function Footer() {
               </Link></li>
             </ul>
           </div>
+
+          <div>
+            <h4 className="text-white font-bold mb-6">Videos</h4>
+            <ul className="space-y-4">
+              <li><a href="https://www.youtube.com/@strictmodets" target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-blue-400 transition-colors">YouTube (English)</a></li>
+              <li><a href="https://www.youtube.com/@strictmodear" target="_blank" rel="noopener noreferrer" className="text-zinc-400 hover:text-blue-400 transition-colors">YouTube (Arabic)</a></li>
+            </ul>
+          </div>
         </div>
 
         <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
