@@ -12,6 +12,7 @@ export default function ContactForm() {
     const [isSuccess, setIsSuccess] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+    const [fallbackHref, setFallbackHref] = useState<string | null>(null);
 
     useEffect(() => {
         if (isSuccess) {
@@ -26,6 +27,7 @@ export default function ContactForm() {
         e.preventDefault();
         setIsLoading(true);
         setError(null);
+        setFallbackHref(null);
         setFieldErrors({});
 
         const formData = new FormData(e.currentTarget);
@@ -47,6 +49,18 @@ export default function ContactForm() {
             }
         } catch (err: any) {
             console.error('Contact form error:', err);
+
+            // Never lose an enquiry: if the API fails, offer the same message by email
+            const mailBody = [
+                `Name: ${data.name}`,
+                `Email: ${data.email}`,
+                `Phone: ${data.phone || '-'}`,
+                '',
+                data.message,
+            ].join('\n');
+            setFallbackHref(
+                `mailto:shireffn369@gmail.com?subject=${encodeURIComponent('Project enquiry from your site')}&body=${encodeURIComponent(mailBody)}`
+            );
             
             // Check if it's a validation error
             if (err.response?.data?.errors && Array.isArray(err.response.data.errors)) {
@@ -234,6 +248,16 @@ export default function ContactForm() {
                                     </motion.div>
                                 )}
                             </AnimatePresence>
+
+                            {fallbackHref && (
+                                <a
+                                    href={fallbackHref}
+                                    className="flex items-center justify-center gap-2 w-full py-4 rounded-xl border border-white/10 text-zinc-300 text-sm font-bold hover:bg-white/5 transition-colors"
+                                >
+                                    <Send size={16} />
+                                    Send it by email instead
+                                </a>
+                            )}
 
                             <Button
                                 type="submit"
