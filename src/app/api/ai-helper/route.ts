@@ -33,13 +33,13 @@ export async function POST(request: NextRequest) {
       ]);
 
       if (projectsRes.ok) {
-        const data = (await projectsRes.json()) as unknown[] | { projects?: unknown[] };
-        projectsData = Array.isArray(data) ? data : (data.projects || []);
+        const data = (await projectsRes.json()) as unknown[] | { projects?: unknown[]; data?: unknown[] };
+        projectsData = Array.isArray(data) ? data : (data.projects || data.data || []);
       }
       
       if (experiencesRes.ok) {
-        const data = (await experiencesRes.json()) as unknown[] | { experiences?: unknown[] };
-        experiencesData = Array.isArray(data) ? data : (data.experiences || []);
+        const data = (await experiencesRes.json()) as unknown[] | { experiences?: unknown[]; data?: unknown[] };
+        experiencesData = Array.isArray(data) ? data : (data.experiences || data.data || []);
       }
     } catch (fetchError) {
       console.warn("⚠️ Error fetching backend data for context:", fetchError);
