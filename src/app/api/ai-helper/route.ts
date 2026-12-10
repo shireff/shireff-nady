@@ -17,8 +17,11 @@ const STOP_WORDS = new Set([
   "has", "have", "was", "were", "are", "can", "could", "would", "tell", "about", "project",
   "projects", "work", "worked", "build", "built", "using", "used", "one", "any", "his",
   "her", "its", "our", "their", "that", "this", "there", "here", "from", "into", "most",
-  "much", "many", "some", "them", "then", "than", "but", "not", "all", "also", "just"
+  "much", "many", "some", "them", "then", "than", "but", "not", "all", "also", "just",
+  "مشروع", "مشاريع", "حدثني", "عايز", "اعرف", "ايه", "عن", "في", "من", "على", "اللي", "هو", "هي", "ازاي"
 ]);
+
+const compact = (input: string): string => input.toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]+/g, "");
 
 function tokens(input: string): string[] {
   return input
@@ -56,8 +59,22 @@ function buildLiveAnswer(
   const projectRecords = projects.filter((item): item is Rec => typeof item === "object" && item !== null);
   const experienceRecords = experiences.filter((item): item is Rec => typeof item === "object" && item !== null);
 
+  const compactTitleScore = (record: Rec): number => {
+    const title = compact(asText(record.title));
+    if (!title) return 0;
+    let bonus = 0;
+    for (const token of query) {
+      const t = compact(token);
+      if (t.length > 2 && title.includes(t)) bonus += 2;
+    }
+    return bonus;
+  };
+
   const rankedProjects = projectRecords
-    .map((record) => ({ record, score: scoreRecord(query, record, ["title", "category", "desc"]) }))
+    .map((record) => ({
+      record,
+      score: scoreRecord(query, record, ["title", "category", "desc"]) + compactTitleScore(record)
+    }))
     .sort((a, b) => b.score - a.score);
   const bestProject = rankedProjects[0];
 
@@ -89,7 +106,8 @@ function buildLiveAnswer(
   if (bestProject && (bestProject.score >= 3 || (bestProject.score >= 2 && titleMatch(bestProject.record)))) {
     const title = asText(bestProject.record.title);
     const category = asText(bestProject.record.category);
-    const demo = asText(bestProject.record.demo);
+    const demoRaw = asText(bestProject.record.demo).trim();
+    const demo = demoRaw.length > 8 && demoRaw.includes(".") ? demoRaw : "";
     const summary = firstSentence(asText(bestProject.record.desc));
     const stack = category ? (language === "ar" ? `\n\nالتقنية: ${category}` : `\n\nBuilt with: ${category}`) : "";
     const link = demo ? (language === "ar" ? `\n\nمباشر: ${demo}` : `\n\nLive: ${demo}`) : "";
@@ -180,8 +198,23 @@ export async function POST(request: NextRequest) {
       ]);
 
       if (projectsRes.ok) {
-        const data = (await projectsRes.json()) as unknown[] | { projects?: unknown[]; data?: unknown[] };
+        const data = (await projectsRes.json()) as
+          | unknown[]
+          | { projects?: unknown[]; data?: unknown[]; totalPages?: number };
         projectsData = Array.isArray(data) ? data : (data.projects || data.data || []);
+        const totalPages = Array.isArray(data) ? 1 : Number(data.totalPages || 1);
+        for (let page = 2; page <= Math.min(totalPages, 6); page += 1) {
+          try {
+            const nextRes = await fetch(`${BACKEND_URL}/projects?page=${page}`, { next: { revalidate: 3600 } });
+            if (!nextRes.ok) break;
+            const nextData = (await nextRes.json()) as unknown[] | { projects?: unknown[]; data?: unknown[] };
+            const rows = Array.isArray(nextData) ? nextData : (nextData.projects || nextData.data || []);
+            if (!rows.length) break;
+            projectsData = projectsData.concat(rows);
+          } catch {
+            break;
+          }
+        }
       }
       
       if (experiencesRes.ok) {
