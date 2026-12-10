@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useEffect } from 'react';
+import React, { useMemo, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
     ShieldCheck,
@@ -19,6 +19,11 @@ import { projectService } from '@/services/projects';
 export default function VerificationPage() {
     const dispatch = useAppDispatch();
     const projects = useAppSelector(selectAllProjects);
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
 
     useEffect(() => {
         const loadData = async () => {
@@ -42,26 +47,28 @@ export default function VerificationPage() {
         return {
             totalADRs,
             categoriesCovered,
-            lastSync: new Date().toLocaleDateString('en-US', {
-                month: 'long',
-                day: 'numeric',
-                year: 'numeric'
-            })
+            lastSync: mounted
+                ? new Date().toLocaleDateString('en-US', {
+                      month: 'long',
+                      day: 'numeric',
+                      year: 'numeric'
+                  })
+                : ''
         };
-    }, [projects]);
+    }, [projects, mounted]);
 
     const sections = [
         {
             title: "How I make decisions",
             icon: FileCheck,
-            value: stats.totalADRs,
+            value: mounted ? stats.totalADRs : 0,
             label: "Technical Records",
             desc: "These records show why I chose specific tools or patterns and the trade-offs I considered along the way."
         },
         {
             title: "Real-world projects",
             icon: Code2,
-            value: projects.length,
+            value: mounted ? projects.length : 0,
             label: "Verified Projects",
             desc: "Every project here is backed by real code and live deployments you can actually see and test."
         },
