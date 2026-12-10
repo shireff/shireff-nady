@@ -56,6 +56,8 @@ function buildLiveAnswer(
   const query = tokens(message);
   if (!query.length) return null;
 
+  const asksExperience = /experience|career|compan|employ|worked at|job|role|خبرة|خبرتك|شغل/i.test(message);
+
   const projectRecords = projects.filter((item): item is Rec => typeof item === "object" && item !== null);
   const experienceRecords = experiences.filter((item): item is Rec => typeof item === "object" && item !== null);
 
@@ -91,7 +93,7 @@ function buildLiveAnswer(
     )
   );
 
-  if (query.length && stackMatches.length >= 2 && stackMatches.length < projectRecords.length) {
+  if (!asksExperience && query.length && stackMatches.length >= 2 && stackMatches.length < projectRecords.length) {
     const titles = stackMatches.map((record) => asText(record.title)).filter(Boolean).slice(0, 8);
     if (titles.length >= 2) {
       const heading = language === "ar" ? "مشاريع بتستخدم التقنية دي:" : "Projects using that:";
@@ -103,7 +105,7 @@ function buildLiveAnswer(
     }
   }
 
-  if (bestProject && (bestProject.score >= 3 || (bestProject.score >= 2 && titleMatch(bestProject.record)))) {
+  if (!asksExperience && bestProject && (bestProject.score >= 3 || (bestProject.score >= 2 && titleMatch(bestProject.record)))) {
     const title = asText(bestProject.record.title);
     const category = asText(bestProject.record.category);
     const demoRaw = asText(bestProject.record.demo).trim();
