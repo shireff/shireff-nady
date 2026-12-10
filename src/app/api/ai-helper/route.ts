@@ -6,6 +6,128 @@ const BACKEND_URL =
   process.env.NEXT_PUBLIC_API_URL ||
   "https://shireff-nady-server.vercel.app/api";
 
+type Rec = Record<string, unknown>;
+
+const asText = (value: unknown): string => (typeof value === "string" ? value : "");
+const asList = (value: unknown): string[] =>
+  Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : [];
+
+const STOP_WORDS = new Set([
+  "the", "and", "for", "with", "what", "which", "who", "how", "your", "you", "did", "does",
+  "has", "have", "was", "were", "are", "can", "could", "would", "tell", "about", "project",
+  "projects", "work", "worked", "build", "built", "using", "used", "one", "any", "his",
+  "her", "its", "our", "their", "that", "this", "there", "here", "from", "into", "most",
+  "much", "many", "some", "them", "then", "than", "but", "not", "all", "also", "just"
+]);
+
+function tokens(input: string): string[] {
+  return input
+    .toLowerCase()
+    .split(/[^a-z0-9\u0600-\u06FF]+/)
+    .filter((word) => word.length > 2 && !STOP_WORDS.has(word));
+}
+
+function scoreRecord(queryTokens: string[], record: Rec, fields: string[]): number {
+  const haystack = tokens(fields.map((field) => asText(record[field])).join(" "));
+  if (!haystack.length) return 0;
+  let score = 0;
+  for (const token of queryTokens) {
+    if (haystack.some((word) => word === token)) score += 2;
+    else if (haystack.some((word) => word.startsWith(token) || token.startsWith(word))) score += 1;
+  }
+  return score;
+}
+
+function firstSentence(text: string, limit = 220): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  const cut = clean.split(/(?<=\.)\s/)[0] || clean;
+  return cut.length > limit ? `${cut.slice(0, limit - 1)}…` : cut;
+}
+
+function buildLiveAnswer(
+  message: string,
+  language: "ar" | "en",
+  projects: unknown[],
+  experiences: unknown[]
+): { text: string; topic: string; options: string[] } | null {
+  const query = tokens(message);
+  if (!query.length) return null;
+
+  const projectRecords = projects.filter((item): item is Rec => typeof item === "object" && item !== null);
+  const experienceRecords = experiences.filter((item): item is Rec => typeof item === "object" && item !== null);
+
+  const rankedProjects = projectRecords
+    .map((record) => ({ record, score: scoreRecord(query, record, ["title", "category", "desc"]) }))
+    .sort((a, b) => b.score - a.score);
+  const bestProject = rankedProjects[0];
+
+  if (bestProject && bestProject.score >= 3) {
+    const title = asText(bestProject.record.title);
+    const category = asText(bestProject.record.category);
+    const demo = asText(bestProject.record.demo);
+    const summary = firstSentence(asText(bestProject.record.desc));
+    const stack = category ? (language === "ar" ? `\n\nالتقنية: ${category}` : `\n\nBuilt with: ${category}`) : "";
+    const link = demo ? (language === "ar" ? `\n\nمباشر: ${demo}` : `\n\nLive: ${demo}`) : "";
+    const intro = language === "ar" ? `المشروع ${title}.` : `${title}.`;
+    return {
+      text: `${intro} ${summary}${stack}${link}`,
+      topic: "live_project",
+      options: language === "ar" ? ["مشاريع تانية", "المهارات التقنية"] : ["Other projects", "Technical skills"]
+    };
+  }
+
+  const rankedExperiences = experienceRecords
+    .map((record) => ({
+      record,
+      score: scoreRecord(query, record, ["company", "position", "period", "description", "technologies"])
+    }))
+    .sort((a, b) => b.score - a.score);
+  const bestExperience = rankedExperiences[0];
+
+  if (bestExperience && bestExperience.score >= 3) {
+    const company = asText(bestExperience.record.company);
+    const position = asText(bestExperience.record.position);
+    const period = asText(bestExperience.record.period);
+    const details = asList(bestExperience.record.description);
+    const tech = asList(bestExperience.record.technologies);
+    const headline = [position, company].filter(Boolean).join(" at ");
+    const when = period ? (language === "ar" ? ` (${period})` : ` (${period})`) : "";
+    const body = details.length ? ` ${firstSentence(details[0])}` : "";
+    const techLine = tech.length
+      ? language === "ar"
+        ? `\n\nالتقنيات: ${tech.slice(0, 6).join(", ")}`
+        : `\n\nStack: ${tech.slice(0, 6).join(", ")}`
+      : "";
+    return {
+      text: `${headline}${when}.${body}${techLine}`,
+      topic: "live_experience",
+      options: language === "ar" ? ["الخبرة كلها", "المشاريع"] : ["Full experience", "Projects"]
+    };
+  }
+
+  const asksForList = query.some((token) => ["project", "projects", "built", "build", "worked"].includes(token));
+  if (asksForList && projectRecords.length) {
+    const titles = projectRecords
+      .map((record) => {
+        const title = asText(record.title);
+        const category = asText(record.category);
+        return category ? `${title} (${category})` : title;
+      })
+      .filter(Boolean)
+      .slice(0, 8);
+    if (titles.length) {
+      const heading = language === "ar" ? "المشاريع اللي على الموقع:" : "Projects on the site:";
+      return {
+        text: `${heading}\n${titles.map((title) => `• ${title}`).join("\n")}`,
+        topic: "live_project_list",
+        options: language === "ar" ? ["تفاصيل مشروع", "المهارات"] : ["Project details", "Skills"]
+      };
+    }
+  }
+
+  return null;
+}
+
 export async function POST(request: NextRequest) {
   try {
     const body = (await request.json()) as { 
@@ -45,7 +167,20 @@ export async function POST(request: NextRequest) {
       console.warn("⚠️ Error fetching backend data for context:", fetchError);
     }
 
-    // 3. Try AIHelper to generate a "Smart" and "Varied" response
+    // 3. Answer from the portfolio's own live records first.
+    const liveAnswer = buildLiveAnswer(message, language, projectsData, experiencesData);
+    if (liveAnswer) {
+      return NextResponse.json({
+        response: liveAnswer.text,
+        language,
+        topic: liveAnswer.topic,
+        options: liveAnswer.options,
+        source: "live_data",
+        fromBackend: true,
+      });
+    }
+
+    // 4. Try AIHelper to generate a "Smart" and "Varied" response
     // Maintain more context (last 10 messages)
     const aiResponse = await generateAIResponse(
       message,
