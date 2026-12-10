@@ -61,7 +61,32 @@ function buildLiveAnswer(
     .sort((a, b) => b.score - a.score);
   const bestProject = rankedProjects[0];
 
-  if (bestProject && bestProject.score >= 3) {
+  const titleMatch = (record: Rec): boolean => {
+    const titleTokens = tokens(asText(record.title));
+    return query.some((token) => titleTokens.some((word) => word === token || word.startsWith(token)));
+  };
+
+  const stackMatches = projectRecords.filter((record) =>
+    query.every((token) =>
+      tokens(`${asText(record.category)} ${asText(record.desc)}`).some(
+        (word) => word === token || word.startsWith(token)
+      )
+    )
+  );
+
+  if (query.length && stackMatches.length >= 2 && stackMatches.length < projectRecords.length) {
+    const titles = stackMatches.map((record) => asText(record.title)).filter(Boolean).slice(0, 8);
+    if (titles.length >= 2) {
+      const heading = language === "ar" ? "مشاريع بتستخدم التقنية دي:" : "Projects using that:";
+      return {
+        text: `${heading}\n${titles.map((title) => `• ${title}`).join("\n")}`,
+        topic: "live_project_list",
+        options: language === "ar" ? ["تفاصيل مشروع", "المهارات"] : ["Project details", "Skills"]
+      };
+    }
+  }
+
+  if (bestProject && (bestProject.score >= 3 || (bestProject.score >= 2 && titleMatch(bestProject.record)))) {
     const title = asText(bestProject.record.title);
     const category = asText(bestProject.record.category);
     const demo = asText(bestProject.record.demo);
