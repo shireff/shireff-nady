@@ -7,7 +7,7 @@ interface AdminFilters {
 }
 
 interface AdminState {
-  activeTab: 'overview' | 'projects' | 'experiences' | 'comparisons' | 'testimonials' | 'settings' | 'notifications';
+  activeTab: 'overview' | 'projects' | 'experiences' | 'comparisons' | 'services' | 'testimonials' | 'settings' | 'notifications' | 'backup';
   filters: AdminFilters;
   selectedIds: string[];
 }

@@ -99,3 +99,26 @@ export enum EntityType {
 }
 
 export type Entity = Project | Experience | StateComparison | Testimonial;
+
+export interface Service {
+  id: string;
+  locale: 'en' | 'ar';
+  n: string;
+  title: string;
+  lead: string;
+  points: string[];
+  fit: string;
+  order: number;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ServicesResponse {
+  success: boolean;
+  count: number;
+  total: number;
+  page: number;
+  totalPages: number;
+  data: Service[];
+}

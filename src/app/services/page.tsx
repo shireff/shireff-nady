@@ -1,5 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { serviceService } from '@/services/services';
+import type { Service } from '@/types';
+
+// Services are managed from the dashboard; this page re-reads them every minute.
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'Services',
@@ -7,53 +12,6 @@ export const metadata: Metadata = {
     'Senior frontend work in React, Next.js and TypeScript: a fixed-price frontend review, a two-week build sprint, a monthly retainer, and Arabic / RTL interfaces.',
   alternates: { canonical: '/services' },
 };
-
-const offers = [
-  {
-    n: '01',
-    title: 'Frontend review',
-    lead: 'One week, fixed price. A senior read of your React or Next.js app before you spend on a rebuild.',
-    points: [
-      'A written report of the top 10 issues, each with its cause, its impact and the fix',
-      'A 60-minute walkthrough of the report with your team',
-      'A fix plan split by week, so you can hand it to whoever does the work',
-    ],
-    fit: 'Your app is slow, tangled, or hard to extend, and nobody can say where the time goes.',
-  },
-  {
-    n: '02',
-    title: 'Build sprint',
-    lead: 'Two weeks, one defined outcome, agreed before we start.',
-    points: [
-      'A dashboard, a component library, a large Next.js feature, or a rescue of a stalled project',
-      'Pull requests in your repo, reviewable as they land',
-      'A status note twice a week and a written handover at the end',
-    ],
-    fit: 'You know what you need built and you need a senior to build it properly, now.',
-  },
-  {
-    n: '03',
-    title: 'Retainer',
-    lead: 'Three days a week, senior frontend embedded in your product team.',
-    points: [
-      'Architecture decisions: rendering strategy, state, tooling and code standards',
-      'Code review that keeps the codebase readable as the team grows',
-      'Features shipped in your team rhythm, not in a queue',
-    ],
-    fit: 'You have a product team and no senior frontend to own the decisions.',
-  },
-  {
-    n: '04',
-    title: 'Arabic and RTL interfaces',
-    lead: 'For products that serve Arabic users and need the Arabic version done properly, not translated and patched.',
-    points: [
-      'Right-to-left layout, mirrored icons, numbers and dates, Arabic typography',
-      'Forms, validation and error states that read correctly in both languages',
-      'Tested in Arabic and English before handover',
-    ],
-    fit: 'You are shipping to Egypt, the Gulf or any Arabic-speaking market, and the current Arabic version feels like an afterthought.',
-  },
-];
 
 const steps = [
   {
@@ -73,7 +31,24 @@ const steps = [
   },
 ];
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  let services: Service[] = [];
+  try {
+    // Server-side fetch, so the services are in the first HTML the visitor gets.
+    const response = await serviceService.getAll({ locale: 'en', isActive: true });
+    services = response.data || [];
+  } catch (error) {
+    console.error('[Services] Failed to fetch services:', error);
+  }
+
+  const offers = services.map((service) => ({
+    id: service.id,
+    n: service.n,
+    title: service.title,
+    lead: service.lead,
+    points: service.points,
+    fit: service.fit,
+  }));
   return (
     <div className="max-w-7xl mx-auto px-4 md:px-6 py-10 md:py-20 space-y-16 md:space-y-24">
       <div className="text-center space-y-6">
@@ -107,7 +82,7 @@ export default function ServicesPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
         {offers.map((offer) => (
-          <div key={offer.n} className="glass-card p-6 md:p-10 rounded-2xl border border-glass-border space-y-5">
+          <div key={offer.id} className="glass-card p-6 md:p-10 rounded-2xl border border-glass-border space-y-5">
             <div className="flex items-baseline justify-between gap-4">
               <span className="text-blue-400 text-xs font-black tracking-[0.3em]">{offer.n}</span>
             </div>

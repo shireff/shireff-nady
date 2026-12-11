@@ -6,7 +6,7 @@ import { authService } from '@/services/auth';
 import Icon from '@/components/atomic/atoms/Icon';
 import { cn } from '@/lib/utils';
 
-type Tab = 'overview' | 'projects' | 'experiences' | 'comparisons' | 'testimonials' | 'settings' | 'notifications';
+type Tab = 'overview' | 'projects' | 'experiences' | 'comparisons' | 'services' | 'testimonials' | 'settings' | 'notifications' | 'backup';
 
 interface SidebarProps {
     activeTab: Tab;
@@ -20,10 +20,12 @@ const DashboardSidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) =
         { id: 'overview', name: 'Overview', icon: 'BarChart3' },
         { id: 'projects', name: 'Projects', icon: 'Code2' },
         { id: 'experiences', name: 'Experiences', icon: 'Briefcase' },
+        { id: 'services', name: 'Services', icon: 'Layers' },
         { id: 'comparisons', name: 'Comparisons', icon: 'Split' },
         { id: 'testimonials', name: 'Testimonials', icon: 'Award' },
         { id: 'notifications', name: 'Notifications', icon: 'Bell' },
         { id: 'settings', name: 'Settings', icon: 'Settings' },
+        { id: 'backup', name: 'Backup', icon: 'DatabaseBackup' },
     ];
 
     return (

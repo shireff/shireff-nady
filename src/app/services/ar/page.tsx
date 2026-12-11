@@ -1,5 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { serviceService } from '@/services/services';
+import type { Service } from '@/types';
+
+// Services are managed from the dashboard; this page re-reads them every minute.
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'الخدمات',
@@ -7,53 +12,6 @@ export const metadata: Metadata = {
     'شغل frontend senior بـ React وNext.js وTypeScript: مراجعة frontend بسعر ثابت، سبرينت بناء أسبوعين، تعاقد شهري، وواجهات عربية RTL.',
   alternates: { canonical: '/services/ar' },
 };
-
-const offers = [
-  {
-    n: '01',
-    title: 'مراجعة frontend',
-    lead: 'أسبوع واحد، سعر ثابت. قراءة senior لتطبيق React أو Next.js قبل ما تصرف على إعادة بناء.',
-    points: [
-      'تقرير مكتوب بأهم 10 مشاكل، كل واحدة بسببها وأثرها والإصلاح المقترح',
-      'مكالمة ساعة نمشي فيها على التقرير مع فريقك',
-      'خطة إصلاح مقسمة على أسابيع، تسلمها للي هينفذ',
-    ],
-    fit: 'تطبيقك بطيء أو متلخبط أو صعب يتطور، ومحدش عارف الوقت بيروح فين.',
-  },
-  {
-    n: '02',
-    title: 'سبرينت بناء',
-    lead: 'أسبوعين، مخرج واحد محدد، متفق عليه قبل ما نبدأ.',
-    points: [
-      'لوحة تحكم، مكتبة components، ميزة Next.js كبيرة، أو إنقاذ مشروع متعطل',
-      'Pull requests في الريبو بتاعك، تتشاف وهي بتنزل',
-      'ملاحظة حالة مرتين في الأسبوع وتسليم مكتوب في الآخر',
-    ],
-    fit: 'عارف إنت عايز تبني إيه، ومحتاج senior يبنيه صح، دلوقتي.',
-  },
-  {
-    n: '03',
-    title: 'تعاقد مستمر',
-    lead: '3 أيام في الأسبوع، مهندس frontend senior مدمج في فريق المنتج.',
-    points: [
-      'قرارات معمارية: استراتيجية الـ rendering والـ state والـ tooling ومعايير الكود',
-      'Code review بيخلي الكود مقروء مع ما الفريق يكبر',
-      'ميزات بتطلع بإيقاع فريقك، مش في طابور',
-    ],
-    fit: 'عندك فريق منتج ومفيش senior frontend يشيل القرارات.',
-  },
-  {
-    n: '04',
-    title: 'واجهات عربية وRTL',
-    lead: 'لمنتجات بتخدم مستخدم عربي ومحتاجة النسخة العربية مظبوطة، مش مترجمة وملزوقة.',
-    points: [
-      'اتجاه من اليمين لليسار، أيقونات معكوسة، أرقام وتواريخ، وتايبوغرافي عربي',
-      'فورمز ورسائل خطأ بتتقري صح في اللغتين',
-      'اختبار بالعربي والإنجليزي قبل التسليم',
-    ],
-    fit: 'بتنزل مصر أو الخليج أو أي سوق عربي، والنسخة العربية الحالية حاسس إنها زيادة.',
-  },
-];
 
 const steps = [
   {
@@ -73,7 +31,24 @@ const steps = [
   },
 ];
 
-export default function ServicesArPage() {
+export default async function ServicesArPage() {
+  let services: Service[] = [];
+  try {
+    // Server-side fetch, so the services are in the first HTML the visitor gets.
+    const response = await serviceService.getAll({ locale: 'ar', isActive: true });
+    services = response.data || [];
+  } catch (error) {
+    console.error('[Services] Failed to fetch services:', error);
+  }
+
+  const offers = services.map((service) => ({
+    id: service.id,
+    n: service.n,
+    title: service.title,
+    lead: service.lead,
+    points: service.points,
+    fit: service.fit,
+  }));
   return (
     <div dir="rtl" lang="ar" className="max-w-7xl mx-auto px-4 md:px-6 py-10 md:py-20 space-y-16 md:space-y-24">
       <div className="text-center space-y-6">
@@ -107,7 +82,7 @@ export default function ServicesArPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
         {offers.map((offer) => (
-          <div key={offer.n} className="glass-card p-6 md:p-10 rounded-2xl border border-glass-border space-y-5">
+          <div key={offer.id} className="glass-card p-6 md:p-10 rounded-2xl border border-glass-border space-y-5">
             <div className="flex items-baseline justify-between gap-4">
               <span className="text-blue-400 text-xs font-black tracking-[0.3em]">{offer.n}</span>
             </div>

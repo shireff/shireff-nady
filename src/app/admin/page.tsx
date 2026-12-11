@@ -17,8 +17,10 @@ import OverviewTab from './components/OverviewTab';
 import ProjectsTab from './components/ProjectsTab';
 import ExperiencesTab from './components/ExperiencesTab';
 import ComparisonsTab from './components/ComparisonsTab';
+import ServicesTab from './components/ServicesTab';
 import TestimonialsTab from './components/TestimonialsTab';
 import NotificationsTab from './components/NotificationsTab';
+import BackupTab from './components/BackupTab';
 
 // Form Components
 import ProjectForm from './components/ProjectForm';
@@ -26,17 +28,18 @@ import ExperienceForm from './components/ExperienceForm';
 import ComparisonForm from './components/ComparisonForm';
 import SettingsForm from './components/SettingsForm';
 import TestimonialForm from './components/TestimonialForm';
+import ServiceForm from './components/ServiceForm';
 
 // Services & Types
 import { authService } from '@/services/auth';
-import { Project, Experience, StateComparison } from '@/types';
+import { Project, Experience, StateComparison, Service } from '@/types';
 
-type Tab = 'overview' | 'projects' | 'experiences' | 'comparisons' | 'testimonials' | 'settings' | 'notifications';
+type Tab = 'overview' | 'projects' | 'experiences' | 'comparisons' | 'services' | 'testimonials' | 'settings' | 'notifications' | 'backup';
 
 // Redux
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { setActiveTab } from "@/store/slices/adminSlice";
-import { selectAllProjects, selectAllExperiences, selectAllComparisons } from "@/store/slices/dataSlice";
+import { selectAllProjects, selectAllExperiences, selectAllComparisons, selectAllServices } from "@/store/slices/dataSlice";
 
 // Hooks
 import { useDashboardData } from '@/hooks/useDashboardData';
@@ -49,8 +52,9 @@ export default function AdminDashboard() {
   const projects = useAppSelector(selectAllProjects);
   const experiences = useAppSelector(selectAllExperiences);
   const comparisons = useAppSelector(selectAllComparisons);
+  const services = useAppSelector(selectAllServices);
   const dataLoading = useAppSelector((state) => state.data.isLoading);
-  const isLoading = dataLoading.projects || dataLoading.experiences || dataLoading.comparisons;
+  const isLoading = dataLoading.projects || dataLoading.experiences || dataLoading.comparisons || dataLoading.services;
 
   const [modalState, setModalState] = useState<{
     isOpen: boolean;
@@ -108,7 +112,7 @@ export default function AdminDashboard() {
             <h1 className="text-5xl font-black italic tracking-tighter capitalize mb-2">{activeTab}</h1>
             <p className="text-zinc-500 font-medium uppercase tracking-[0.2em] text-[10px]">Managing your digital asset infrastructure</p>
           </div>
-          {activeTab !== 'overview' && activeTab !== 'settings' && activeTab !== 'notifications' && (
+          {activeTab !== 'overview' && activeTab !== 'settings' && activeTab !== 'notifications' && activeTab !== 'backup' && (
             <Button
               size="lg"
               className="gap-2 px-8 rounded-full font-bold shadow-xl shadow-blue-600/20"
@@ -148,6 +152,14 @@ export default function AdminDashboard() {
             />
           )}
 
+          {activeTab === 'services' && (
+            <ServicesTab
+              services={services}
+              onEdit={(service) => openEditModal('services', service)}
+              onDelete={(id) => openDeleteConfirm('services', id)}
+            />
+          )}
+
           {activeTab === 'testimonials' && (
             <TestimonialsTab key={refreshKey} />
           )}
@@ -158,6 +170,10 @@ export default function AdminDashboard() {
 
           {activeTab === 'settings' && (
             <SettingsForm />
+          )}
+
+          {activeTab === 'backup' && (
+            <BackupTab />
           )}
         </AnimatePresence>
       </main>
@@ -191,6 +207,14 @@ export default function AdminDashboard() {
             onCancel={() => setModalState({ ...modalState, isOpen: false })}
           />
         )}
+        {modalState.type === 'services' && (
+          <ServiceForm
+            initialData={modalState.editingData}
+            onSuccess={() => setModalState({ ...modalState, isOpen: false })}
+            onCancel={() => setModalState({ ...modalState, isOpen: false })}
+          />
+        )}
+
         {modalState.type === 'testimonials' && (
           <TestimonialForm
             initialData={modalState.editingData}

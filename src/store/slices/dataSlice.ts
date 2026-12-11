@@ -1,24 +1,28 @@
 import { createSlice, PayloadAction, createEntityAdapter, EntityState } from '@reduxjs/toolkit';
-import { Project, Experience, StateComparison } from '@/types';
+import { Project, Experience, StateComparison, Service } from '@/types';
 import { RootState } from '../index';
 
 const projectsAdapter = createEntityAdapter<Project>();
 const experiencesAdapter = createEntityAdapter<Experience>();
 const comparisonsAdapter = createEntityAdapter<StateComparison>();
+const servicesAdapter = createEntityAdapter<Service>();
 
 interface DataState {
   projects: EntityState<Project, string>;
   experiences: EntityState<Experience, string>;
   comparisons: EntityState<StateComparison, string>;
+  services: EntityState<Service, string>;
   lastUpdated: {
     projects: string | null;
     experiences: string | null;
     comparisons: string | null;
+    services: string | null;
   };
   isLoading: {
     projects: boolean;
     experiences: boolean;
     comparisons: boolean;
+    services: boolean;
   };
 }
 
@@ -26,15 +30,18 @@ const initialState: DataState = {
   projects: projectsAdapter.getInitialState(),
   experiences: experiencesAdapter.getInitialState(),
   comparisons: comparisonsAdapter.getInitialState(),
+  services: servicesAdapter.getInitialState(),
   lastUpdated: {
     projects: null,
     experiences: null,
     comparisons: null,
+    services: null,
   },
   isLoading: {
     projects: false,
     experiences: false,
     comparisons: false,
+    services: false,
   },
 };
 
@@ -56,6 +63,11 @@ const dataSlice = createSlice({
       comparisonsAdapter.setAll(state.comparisons, action.payload);
       state.lastUpdated.comparisons = new Date().toISOString();
       state.isLoading.comparisons = false;
+    },
+    setServices: (state, action: PayloadAction<Service[]>) => {
+      servicesAdapter.setAll(state.services, action.payload);
+      state.lastUpdated.services = new Date().toISOString();
+      state.isLoading.services = false;
     },
     setLoadingState: (state, action: PayloadAction<{ type: keyof DataState['isLoading']; loading: boolean }>) => {
       state.isLoading[action.payload.type] = action.payload.loading;
@@ -96,6 +108,18 @@ const dataSlice = createSlice({
     deleteComparison: (state, action: PayloadAction<string>) => {
       comparisonsAdapter.removeOne(state.comparisons, action.payload);
     },
+    addService: (state, action: PayloadAction<Service>) => {
+      servicesAdapter.addOne(state.services, action.payload);
+    },
+    updateService: (state, action: PayloadAction<Service>) => {
+      servicesAdapter.updateOne(state.services, {
+        id: action.payload.id,
+        changes: action.payload
+      });
+    },
+    deleteService: (state, action: PayloadAction<string>) => {
+      servicesAdapter.removeOne(state.services, action.payload);
+    },
   },
 });
 
@@ -112,7 +136,11 @@ export const {
   deleteExperience,
   addComparison,
   updateComparison,
-  deleteComparison
+  deleteComparison,
+  setServices,
+  addService,
+  updateService,
+  deleteService
 } = dataSlice.actions;
 
 // Selectors
@@ -130,5 +158,10 @@ export const {
   selectAll: selectAllComparisons,
   selectById: selectComparisonById,
 } = comparisonsAdapter.getSelectors((state: RootState) => state.data.comparisons);
+
+export const {
+  selectAll: selectAllServices,
+  selectById: selectServiceById,
+} = servicesAdapter.getSelectors((state: RootState) => state.data.services);
 
 export default dataSlice.reducer;
