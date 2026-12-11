@@ -93,7 +93,6 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  keywords: siteConfig.seo.keywords,
   alternates: {
     // Canonical will be handled naturally by Next.js or per-page to avoid
     // pointing all subpages to the homepage which was causing indexing issues.
@@ -536,3 +535,4 @@ export default function RootLayout({
     </html>
   );
 }
+
