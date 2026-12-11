@@ -50,23 +50,13 @@ Rules:
 `;
 
   try {
-    // 🧩 Step 1: Try Gemini 2.0
-    let model = "gemini-2.0-flash";
-    let geminiResponse = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ role: "user", parts: [{ text: context }] }],
-        }),
-      }
-    );
-
-    // 🔁 Step 2: Fallback to Gemini 1.5 if 2.0 fails
-    if (!geminiResponse.ok) {
-      model = "gemini-1.5-flash-latest";
-      geminiResponse = await fetch(
+    // Try the current flash models in order. Google retires model names, and a
+    // retired name answers 404, which used to end here as a silent null and
+    // left the visitor with a canned line.
+    const models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash-latest"];
+    let geminiResponse: Response | null = null;
+    for (const model of models) {
+      const attempt = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
         {
           method: "POST",
@@ -76,9 +66,15 @@ Rules:
           }),
         }
       );
+      if (attempt.ok) {
+        geminiResponse = attempt;
+        break;
+      }
+      const detail = await attempt.text().catch(() => "");
+      console.error(`[AIHelper] ${model} failed: ${attempt.status} ${detail.slice(0, 300)}`);
     }
 
-    if (!geminiResponse.ok) return null;
+    if (!geminiResponse) return null;
 
     const data = (await geminiResponse.json()) as { 
       candidates?: { 
@@ -93,3 +89,4 @@ Rules:
     return null;
   }
 }
+
