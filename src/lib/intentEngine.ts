@@ -320,7 +320,7 @@ export function buildResponse(
 
   const candidates: { text: string }[] = [];
   for (const key of Object.keys(base)) {
-    const value = (base as Record<string, unknown>)[key];
+    const value = (base as unknown as Record<string, unknown>)[key];
     if (typeof value === "string") candidates.push({ text: value });
   }
   for (const key of Object.keys(pK)) {
