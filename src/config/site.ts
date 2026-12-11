@@ -29,7 +29,7 @@ export const siteConfig = {
     linkedin: "https://www.linkedin.com/in/shireffnady",
   },
   seo: {
-    keywords: [],
+    keywords: [] as string[],
     structuredData: {
       foundingYear: 2020,
       experienceYears: 5,
