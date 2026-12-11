@@ -159,10 +159,24 @@ export function buildResponse(
   }
 
   // 4️⃣ Project Context
-  let detectedProjId = "";
-  if (/(funzone|فنزون)/i.test(input)) detectedProjId = "funzone";
-  else if (/(oura|اورا|أورا)/i.test(input)) detectedProjId = "oura";
-  else if (/(selva|سيلفا)/i.test(input)) detectedProjId = "selva";
+  const mentioned: string[] = [];
+  if (/(funzone|فنزون)/i.test(input)) mentioned.push("funzone");
+  if (/(oura|اورا|أورا)/i.test(input)) mentioned.push("oura");
+  if (/(selva|سيلفا)/i.test(input)) mentioned.push("selva");
+  if (/(hard.?nona|هارد نونا|هاردنونا)/i.test(input)) mentioned.push("hardnona");
+  const detectedProjId = mentioned.length ? mentioned[0] : "";
+
+  // 4.0 Technical comparison between two named projects
+  if (/(compare|\bvs\b|versus|difference|مقارنة|قارن|الفرق)/i.test(input) && mentioned.length >= 2) {
+    const first = pK[mentioned[0]];
+    const second = pK[mentioned[1]];
+    if (first && second) {
+      const describe = (p: { title: string; techStack: string[]; role: string; demo?: string }) =>
+        `${p.title}\n  Stack: ${p.techStack.join(", ")}\n  Role: ${p.role}\n  Live: ${p.demo || (lang === "en" ? "no public demo" : "مفيش ديمو عام")}`;
+      const text = (lang === "en" ? "Technical comparison:\n\n" : "مقارنة تقنية:\n\n") + describe(first) + "\n\n" + describe(second);
+      return { language: lang, text, topic: "project_compare", projectId: mentioned[0], options: getOptions("project_details") };
+    }
+  }
 
   const currentProjId = detectedProjId || lastProjId;
   const isAskingDemo = /(demo|ديمو|رابط|لينك|link|view|live)/i.test(input);
@@ -196,7 +210,7 @@ export function buildResponse(
       const topic = "project_details";
       return {
         language: lang,
-        text: `${p.title}\n\n${p.description}\n\nStack: ${p.techStack.join(", ")}\nRole: ${p.role}`,
+        text: `${p.title}\n\n${p.description}\n\nStack: ${p.techStack.join(", ")}\nRole: ${p.role}${p.demo ? `\nLive: ${p.demo}` : ""}`,
         topic,
         projectId: currentProjId,
         options: getOptions(topic)
