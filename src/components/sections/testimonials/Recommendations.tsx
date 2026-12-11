@@ -45,7 +45,7 @@ export default function Recommendations() {
                         <div className="absolute inset-0 bg-blue-500/20 blur-xl rounded-full animate-pulse group-hover:bg-blue-500/40 transition-all" />
                         <ShieldCheck size={12} className="text-blue-400 relative z-10 md:w-3.5 md:h-3.5" />
                         <span className="text-blue-400 text-[8px] md:text-[10px] font-black uppercase tracking-[0.2em] md:tracking-[0.4em] relative z-10 text-center">
-                            Verified Feedback
+                            Recommendations
                         </span>
                         <div className="hidden sm:block h-4 w-[1px] bg-blue-500/30 relative z-10" />
                         <span className="text-white text-[8px] md:text-[9px] font-black bg-blue-600 px-1.5 py-0.5 rounded italic relative z-10">PRO</span>
@@ -54,7 +54,7 @@ export default function Recommendations() {
                         RECOMMENDATIONS.
                     </h2>
                     <p className="max-w-2xl text-zinc-500 font-medium text-sm md:text-lg leading-relaxed px-4">
-                        Real feedback from the people I&apos;ve built products with, directly from LinkedIn.
+                        Real feedback from people I&apos;ve built products with, in their own words.
                     </p>
                 </div>
 
@@ -202,3 +202,4 @@ export default function Recommendations() {
         </section>
     );
 }
+
