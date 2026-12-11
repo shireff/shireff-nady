@@ -65,7 +65,7 @@ export function buildResponse(
     selva: "selvaFrontend",
     hardnona: "hardNonaFrontend",
   };
-  const pFor = (id: string) => pK[PROJ_KEYS[id] || id];
+  const pFor = (id: string): any => pK[PROJ_KEYS[id] || id];
   const sK = skillsKnowledge[lang];
 
   const lastAssistant = [...(history || [])]
@@ -106,8 +106,26 @@ export function buildResponse(
     return { language: lang, text, topic, options: getOptions(topic) };
   }
 
+  // 1.5 Any named project in the message
+  const namedProject = /(funzone|فنزون)/i.test(input)
+    || /((o|ō)ura|اورا|أورا)/i.test(input)
+    || /(selva|سيلفا)/i.test(input)
+    || /(hard.?nona|هارد نونا|هاردنونا)/i.test(input);
+
+  // 1.6 A request for a link or demo, with no project named: give one live link
+  if (/(\blink\b|\bdemo\b|\burl\b|رابط|لينك|ديمو)/i.test(input) && !namedProject) {
+    const showcase = pFor("funzone") || pFor("selvaFrontend") || pFor("hardnona");
+    if (showcase && showcase.demo) {
+      const topic = "project_demo";
+      const text = lang === "en"
+        ? `Here is a live project: ${showcase.title}\n${showcase.demo}\n\nBuilt with ${showcase.techStack.join(", ")}. Ask me about any other project by name.`
+        : `ده مشروع شغّال: ${showcase.title}\n${showcase.demo}\n\nمبني بـ ${showcase.techStack.join(", ")}. اسألني عن أي مشروع تاني بالاسم.`;
+      return { language: lang, text, topic, options: getOptions("project_details") };
+    }
+  }
+
   // 2️⃣ Project Listing (View Projects / عرض المشاريع)
-  if (/(view projects|عرض المشاريع|آخر المشاريع|latest projects|portfolio|اعمال|مشاريع|اريني|وريني|ورينى|ورينا|شوفنا|سابقة اعمال)/i.test(input)) {
+  if (/(view projects|\bprojects?\b|عرض المشاريع|آخر المشاريع|latest projects|portfolio|اعمال|مشاريع|اريني|وريني|ورينى|ورينا|شوفنا|سابقة اعمال)/i.test(input)) {
     const topic = "projects_list";
     const projectNames = Object.values(pK).map(p => p.title).join(", ");
     const text = lang === "en" 
@@ -117,7 +135,7 @@ export function buildResponse(
   }
 
   // 3️⃣ Skills & Technical Depth
-  if (/(skill|مهاره|شاطر|بيعرف|تعرف|تقنيات|tools|stack|تقني|بيستخدم|technical skills|تفاصيل الفول ستاك|full stack details|deep skills|قدرات|بيعرف يعمل ايه)/i.test(input)) {
+  if (!namedProject && /(skill|مهاره|شاطر|بيعرف|تعرف|تقنيات|tools|stack|تقني|بيستخدم|technical skills|تفاصيل الفول ستاك|full stack details|deep skills|قدرات|بيعرف يعمل ايه)/i.test(input)) {
     const isDeep = /(تفاصيل|deep|expert|architecture|how|details|full stack|عمق)/i.test(input);
     if (isDeep) {
       const text = lang === "en" 
@@ -133,6 +151,30 @@ export function buildResponse(
     return { language: lang, text, topic: "skills_summary", options: getOptions("skills_summary") };
   }
 
+  // 3.3 Experience and employers
+  if (/(\bexperience\b|career|employer|companies|\bworked\b|job history|اشتغل|خبرة|شركات)/i.test(input)) {
+    const topic = "experience";
+    return { language: lang, text: base.career, topic, options: getOptions(topic) };
+  }
+
+  // 3.4 What he does, in one line
+  if (/(what does he do|what do you do|what is his job|job description|بيعمل ايه|بيشتغل ايه|شغله ايه)/i.test(input)) {
+    const topic = "about";
+    const text = lang === "en"
+      ? "Shireff builds web applications end to end: React and Next.js front ends in TypeScript, Node and Express APIs, MongoDB and Postgres behind them, plus the testing and deployment that keeps them running. Day to day that is turning a design or a business need into a working, maintainable product."
+      : "شريف بيبني تطبيقات ويب من الأول للآخر: واجهات React وNext.js بـ TypeScript، وAPIs بـ Node وExpress، وقواعد بيانات MongoDB وPostgres، ومعاها الاختبارات والنشر. يعني بيحوّل التصميم أو احتياج البيزنس لمنتج شغّال وقابل للصيانة.";
+    return { language: lang, text, topic, options: getOptions(topic) };
+  }
+
+  // 3.9 References and recommendations
+  if (/(reference|references|recommend|recommendation|testimonial|رشحه|رشحوني|توصية|توصيات|ريفرنس)/i.test(input)) {
+    const topic = "references";
+    const text = lang === "en"
+      ? "Recommendations from people Shireff has worked with are on the Recommendations page of this site, /recommendations, in their own words. For a reference he can put you in touch directly: email shireffn369@gmail.com."
+      : "توصيات الناس اللي اشتغل معاهم موجودة في صفحة Recommendations في الموقع على /recommendations، بكلامهم هم. ولو عايز ريفرنس مباشر، ابعت على shireffn369@gmail.com وهو يوصلك بيهم.";
+    return { language: lang, text, topic, options: getOptions(topic) };
+  }
+
   // 3.5 Contact and hiring
   if (/(\bcontact\b|\bemail\b|whatsapp|\breach\b|\bhire\b|تواصل|ايميل|إيميل|واتساب|جيميل|كلمني)/i.test(input)) {
     const topic = "contact";
@@ -143,7 +185,7 @@ export function buildResponse(
   }
 
   // 3.6 Availability, remote work and relocation
-  if (/(\bavailable\b|availability|freelance|full.?time|\bremote\b|relocat|\bvisa\b|متاح|فريلانس|فريلانسر|وظيفة|ريموت|تأشيرة|فيزا|بره مصر)/i.test(input)) {
+  if (/(\bavailable\b|availability|freelance|full.?time|remote|relocat|\bvisa\b|\bbased\b|\bwhere\b|متاح|فريلانس|فريلانسر|وظيفة|ريموت|تأشيرة|فيزا|بره مصر|مقره|فين)/i.test(input)) {
     const topic = "availability";
     const text = lang === "en"
       ? "Shireff is open to full-time roles and to freelance projects. He is based in Fayoum, Egypt and works remotely; he can also work on-site in Egypt, or abroad if the employer handles relocation and the visa. For anything concrete, email shireffn369@gmail.com."
@@ -172,7 +214,7 @@ export function buildResponse(
   // 4️⃣ Project Context
   const mentioned: string[] = [];
   if (/(funzone|فنزون)/i.test(input)) mentioned.push("funzone");
-  if (/(oura|اورا|أورا)/i.test(input)) mentioned.push("oura");
+  if (/((o|ō)ura|اورا|أورا)/i.test(input)) mentioned.push("oura");
   if (/(selva|سيلفا)/i.test(input)) mentioned.push("selva");
   if (/(hard.?nona|هارد نونا|هاردنونا)/i.test(input)) mentioned.push("hardnona");
   const detectedProjId = mentioned.length ? mentioned[0] : "";
@@ -270,5 +312,6 @@ export function buildResponse(
     options: getOptions(topic)
   };
 }
+
 
 
