@@ -88,8 +88,8 @@ export function buildResponse(
   };
 
   // 1️⃣ Greetings & Who is Shireff
-  if (/(hello|hi|hey|مرحبا|اهلا|السلام|ازيك|مين شريف|who is|شريف|نفسك|identity)/i.test(input)) {
-    const isWhoIs = /(مين شريف|who is|yourself|نفسك|شريف|entity)/i.test(input);
+  if (/(\bhello\b|\bhi\b|\bhey\b|مرحبا|اهلا|أهلا|السلام عليكم|ازيك|مين شريف|\bwho is\b|نفسك|\bidentity\b)/i.test(input)) {
+    const isWhoIs = /(مين شريف|\bwho is\b|yourself|نفسك|\bidentity\b)/i.test(input);
     const text = isWhoIs ? base.whoIs : base.intro;
     const topic = isWhoIs ? "about" : "greeting";
     return { language: lang, text, topic, options: getOptions(topic) };
@@ -120,6 +120,42 @@ export function buildResponse(
         ? `• Frontend: React, Next.js, TS\n• Backend: Node.js, Express\n• Testing: Jest, Cypress\n• Databases: MongoDB, Postgres`
         : `• الواجهات: React, Next.js, TS\n• الخلفية: Node.js, Express\n• الاختبارات: Jest, Cypress\n• البيانات: MongoDB, Postgres`);
     return { language: lang, text, topic: "skills_summary", options: getOptions("skills_summary") };
+  }
+
+  // 3.5 Contact and hiring
+  if (/(\bcontact\b|\bemail\b|whatsapp|\breach\b|\bhire\b|تواصل|ايميل|إيميل|واتساب|جيميل|كلمني)/i.test(input)) {
+    const topic = "contact";
+    const text = lang === "en"
+      ? "You can reach Shireff at shireffn369@gmail.com, on WhatsApp at +201274068946, or through the contact form at /contact on this site. Email is the fastest."
+      : "تقدر تتواصل مع شريف على الإيميل shireffn369@gmail.com، أو واتساب على +201274068946، أو من فورم التواصل على /contact. الإيميل أسرع طريقة.";
+    return { language: lang, text, topic, options: getOptions(topic) };
+  }
+
+  // 3.6 Availability, remote work and relocation
+  if (/(\bavailable\b|availability|freelance|full.?time|\bremote\b|relocat|\bvisa\b|متاح|فريلانس|فريلانسر|وظيفة|ريموت|تأشيرة|فيزا|بره مصر)/i.test(input)) {
+    const topic = "availability";
+    const text = lang === "en"
+      ? "Shireff is open to full-time roles and to freelance projects. He is based in Fayoum, Egypt and works remotely; he can also work on-site in Egypt, or abroad if the employer handles relocation and the visa. For anything concrete, email shireffn369@gmail.com."
+      : "شريف متاح لشغل full-time وللفريلانس. مقره في الفيوم في مصر ويشتغل ريموت، ويقدر يشتغل أون سايت في مصر، أو بره مصر لو الشركة هي اللي تتعامل مع السفر والتأشيرة. لأي تفاصيل، ابعت على shireffn369@gmail.com.";
+    return { language: lang, text, topic, options: getOptions(topic) };
+  }
+
+  // 3.7 Rates, salary and budget - he does not publish numbers
+  if (/(\brate\b|rates|price|pricing|salary|cost|budget|سعر|أسعار|اسعار|تكلفة|راتب|ميزانية|فلوس)/i.test(input)) {
+    const topic = "rates";
+    const text = lang === "en"
+      ? "Shireff does not publish rates or a salary figure, and I will not guess one. Send the scope, the timeline and the role to shireffn369@gmail.com and he will come back with a number."
+      : "شريف مش بينشر أسعار ولا أرقام رواتب، وأنا مش هخمّن. ابعت تفاصيل الشغل والمدة والوظيفة على shireffn369@gmail.com وهو هيرجعلك برقم.";
+    return { language: lang, text, topic, options: getOptions(topic) };
+  }
+
+  // 3.8 CV
+  if (/(\bcv\b|\bresume\b|سيرة|سيره|السيفي|السي في)/i.test(input)) {
+    const topic = "cv";
+    const text = lang === "en"
+      ? "The MY RESUME button at the top of this site opens Shireff's CV. If you need it sent directly, email shireffn369@gmail.com and he will send the PDF."
+      : "زرار MY RESUME في أول الموقع بيفتح السيرة الذاتية. ولو عايزها تتبعتلك مباشرة، ابعت على shireffn369@gmail.com وهو هيبعتلك الـ PDF.";
+    return { language: lang, text, topic, options: getOptions(topic) };
   }
 
   // 4️⃣ Project Context
@@ -209,4 +245,5 @@ export function buildResponse(
     options: getOptions(topic)
   };
 }
+
 
