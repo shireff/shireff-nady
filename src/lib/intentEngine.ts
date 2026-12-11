@@ -301,17 +301,60 @@ export function buildResponse(
     return { language: lang, text: base.career, topic, options: getOptions(topic) };
   }
 
-  // 7️⃣ Fallback
-  const topic = "fallback";
+  // 7 Grounded fallback: answer from the site's own knowledge instead of a
+  // canned line. It never invents anything; it returns the closest section of
+  // the static knowledge or a project record, and otherwise says it does not
+  // know and offers the contact address.
+  const words = (value: string) =>
+    value.toLowerCase().split(/[^a-z0-9\u0600-\u06FF]+/).filter((w) => w.length > 2);
+  const query = words(input);
+  const scoreOf = (text: string) => {
+    const hay = words(text);
+    let score = 0;
+    for (const q of query) {
+      if (hay.some((w) => w === q)) score += 2;
+      else if (hay.some((w) => w.startsWith(q) || q.startsWith(w))) score += 1;
+    }
+    return score;
+  };
+
+  const candidates: { text: string }[] = [];
+  for (const key of Object.keys(base)) {
+    const value = (base as Record<string, unknown>)[key];
+    if (typeof value === "string") candidates.push({ text: value });
+  }
+  for (const key of Object.keys(pK)) {
+    const p = pK[key];
+    candidates.push({
+      text: `${p.title}. ${p.description} Stack: ${p.techStack.join(", ")}. Role: ${p.role}${p.demo ? `. Live: ${p.demo}` : ""}`,
+    });
+  }
+
+  let best: { text: string; score: number } = { text: "", score: 0 };
+  for (const candidate of candidates) {
+    const s = scoreOf(candidate.text);
+    if (s > best.score) best = { text: candidate.text, score: s };
+  }
+
+  if (best.score >= 4) {
+    return {
+      language: lang,
+      text: best.text,
+      topic: "grounded",
+      options: getOptions("fallback"),
+    };
+  }
+
   return {
     language: lang,
     text: lang === "en"
-      ? "I can help you dive into projects, check my technical depth, or discuss experience. What's next?"
-      : "أنا هنا عشان أساعدك تعرف أكتر عن المشاريع، الخبرات العملية، أو مهاراتي التقنية. تحب نبدأ بإيه؟",
-    topic,
-    options: getOptions(topic)
+      ? "I don't have that in Shireff's own records, so I won't guess. What I can tell you: he is a Senior Front-End Engineer at Appy, he builds with React, Next.js and TypeScript, and his projects, experience and recommendations are all on this site. For anything else, email shireffn369@gmail.com."
+      : "الحاجة دي مش موجودة في سجلات شريف نفسه، فمش هخمّن. اللي أقدر أقوله: هو سينيور فرونت إند في Appy، بيبني بـ React وNext.js وTypeScript، ومشاريعه وخبراته وتوصياته كلها على الموقع. ولأي حاجة تانية ابعت على shireffn369@gmail.com.",
+    topic: "grounded",
+    options: getOptions("fallback"),
   };
 }
+
 
 
 
