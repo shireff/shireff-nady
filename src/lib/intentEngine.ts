@@ -106,6 +106,24 @@ export function buildResponse(
     return { language: lang, text, topic, options: getOptions(topic) };
   }
 
+  // 1.5 Any named project in the message
+  const namedProject = /(funzone|فنزون)/i.test(input)
+    || /((o|ō)ura|اورا|أورا)/i.test(input)
+    || /(selva|سيلفا)/i.test(input)
+    || /(hard.?nona|هارد نونا|هاردنونا)/i.test(input);
+
+  // 1.6 A request for a link or demo, with no project named: give one live link
+  if (/(\blink\b|\bdemo\b|\burl\b|رابط|لينك|ديمو)/i.test(input) && !namedProject) {
+    const showcase = pFor("funzone") || pFor("selvaFrontend") || pFor("hardnona");
+    if (showcase && showcase.demo) {
+      const topic = "project_demo";
+      const text = lang === "en"
+        ? `Here is a live project: ${showcase.title}\n${showcase.demo}\n\nBuilt with ${showcase.techStack.join(", ")}. Ask me about any other project by name.`
+        : `ده مشروع شغّال: ${showcase.title}\n${showcase.demo}\n\nمبني بـ ${showcase.techStack.join(", ")}. اسألني عن أي مشروع تاني بالاسم.`;
+      return { language: lang, text, topic, options: getOptions("project_details") };
+    }
+  }
+
   // 2️⃣ Project Listing (View Projects / عرض المشاريع)
   if (/(view projects|\bprojects?\b|عرض المشاريع|آخر المشاريع|latest projects|portfolio|اعمال|مشاريع|اريني|وريني|ورينى|ورينا|شوفنا|سابقة اعمال)/i.test(input)) {
     const topic = "projects_list";
@@ -117,7 +135,7 @@ export function buildResponse(
   }
 
   // 3️⃣ Skills & Technical Depth
-  if (/(skill|مهاره|شاطر|بيعرف|تعرف|تقنيات|tools|stack|تقني|بيستخدم|technical skills|تفاصيل الفول ستاك|full stack details|deep skills|قدرات|بيعرف يعمل ايه)/i.test(input)) {
+  if (!namedProject && /(skill|مهاره|شاطر|بيعرف|تعرف|تقنيات|tools|stack|تقني|بيستخدم|technical skills|تفاصيل الفول ستاك|full stack details|deep skills|قدرات|بيعرف يعمل ايه)/i.test(input)) {
     const isDeep = /(تفاصيل|deep|expert|architecture|how|details|full stack|عمق)/i.test(input);
     if (isDeep) {
       const text = lang === "en" 
@@ -196,7 +214,7 @@ export function buildResponse(
   // 4️⃣ Project Context
   const mentioned: string[] = [];
   if (/(funzone|فنزون)/i.test(input)) mentioned.push("funzone");
-  if (/(oura|اورا|أورا)/i.test(input)) mentioned.push("oura");
+  if (/((o|ō)ura|اورا|أورا)/i.test(input)) mentioned.push("oura");
   if (/(selva|سيلفا)/i.test(input)) mentioned.push("selva");
   if (/(hard.?nona|هارد نونا|هاردنونا)/i.test(input)) mentioned.push("hardnona");
   const detectedProjId = mentioned.length ? mentioned[0] : "";
@@ -294,5 +312,6 @@ export function buildResponse(
     options: getOptions(topic)
   };
 }
+
 
 
