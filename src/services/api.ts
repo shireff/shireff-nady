@@ -37,6 +37,10 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use((response) => {
   // Recursively fix all HTTP URLs in the response data
   const fixUrls = (obj: any): any => {
+    // Binary payloads (a downloaded backup file) are not JSON: leave them alone.
+    if (typeof Blob !== 'undefined' && obj instanceof Blob) return obj;
+    if (typeof FormData !== 'undefined' && obj instanceof FormData) return obj;
+    if (typeof ArrayBuffer !== 'undefined' && (obj instanceof ArrayBuffer || ArrayBuffer.isView(obj))) return obj;
     if (typeof obj === 'string') {
       // Replace http:// with https:// for Cloudinary and other image URLs
       return obj.replace(/^http:\/\//i, 'https://');
