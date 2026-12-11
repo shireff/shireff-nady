@@ -17,6 +17,14 @@ interface Snapshot {
   createdAt: string;
 }
 
+interface ArchiveStatus {
+  configured: boolean;
+  bucket: string | null;
+  count: number;
+  keep: number;
+  latest: { name: string; sizeBytes: number; updatedAt: string | null } | null;
+}
+
 interface RestoreResult {
   success: boolean;
   message: string;
@@ -56,6 +64,7 @@ export default function BackupTab() {
   const [restoreResult, setRestoreResult] = useState<RestoreResult | null>(null);
   const [snapshots, setSnapshots] = useState<Snapshot[]>([]);
   const [isLoadingSnapshots, setIsLoadingSnapshots] = useState(true);
+  const [archive, setArchive] = useState<ArchiveStatus | null>(null);
 
   const loadSnapshots = async () => {
     setIsLoadingSnapshots(true);
@@ -69,8 +78,18 @@ export default function BackupTab() {
     }
   };
 
+  const loadArchive = async () => {
+    try {
+      const response = await api.get('/admin/backup/archive');
+      setArchive(response.data);
+    } catch (error) {
+      console.error('Failed to load the off-site copies', error);
+    }
+  };
+
   useEffect(() => {
     loadSnapshots();
+    loadArchive();
   }, []);
 
   const handleExport = async () => {
@@ -84,6 +103,7 @@ export default function BackupTab() {
 
       triggerDownload(blob, filename);
       setExportInfo({ name: filename, counts: payload.counts || {}, size: blob.size });
+      loadArchive();
       dispatch(addNotification({ type: 'success', message: 'Backup downloaded.' }));
     } catch (error: any) {
       dispatch(addNotification({ type: 'error', message: 'The backup could not be downloaded.' }));
@@ -167,6 +187,33 @@ export default function BackupTab() {
             </div>
             <p className="text-[10px] font-bold text-emerald-300/80 pl-8">{countLine(exportInfo.counts)}</p>
           </motion.div>
+        )}
+      </div>
+
+      <div className="glass-card p-8 rounded-[32px] border-white/5 space-y-3">
+        <div className="flex items-center gap-3">
+          <ShieldCheck size={18} className="text-blue-400" />
+          <h3 className="text-xl font-black text-white italic tracking-tight uppercase">Off-site copies</h3>
+        </div>
+        {!archive && (
+          <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-600">Reading the bucket...</p>
+        )}
+        {archive && !archive.configured && (
+          <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-600">
+            Off-site storage is not configured. Backups are only kept here.
+          </p>
+        )}
+        {archive && archive.configured && (
+          <div className="space-y-1">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-400">
+              {archive.count} of {archive.keep} kept · private bucket {archive.bucket}
+            </p>
+            <p className="text-[10px] font-bold text-zinc-600">
+              {archive.latest
+                ? `Latest: ${archive.latest.name} · ${(archive.latest.sizeBytes / 1024).toFixed(1)} KB`
+                : 'No copy uploaded yet. One is written every night and on every download.'}
+            </p>
+          </div>
         )}
       </div>
 
