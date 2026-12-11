@@ -99,11 +99,17 @@ export function buildResponse(
   };
 
   // 1️⃣ Greetings & Who is Shireff
-  if (/(\bhello\b|\bhi\b|\bhey\b|مرحبا|اهلا|أهلا|السلام عليكم|ازيك|مين شريف|\bwho is\b|نفسك|\bidentity\b)/i.test(input)) {
+  if (/(\bhello\b|\bhi\b|\bhey\b|good morning|assalam|salam alaikum|مرحبا|اهلا|أهلا|السلام عليكم|صباح الخير|صباح النور|هاي|ازيك|مين شريف|\bwho is (shireff|he|this guy)\b|نفسك|\bidentity\b)/i.test(input)) {
     const isWhoIs = /(مين شريف|\bwho is\b|yourself|نفسك|\bidentity\b)/i.test(input);
     const text = isWhoIs ? base.whoIs : base.intro;
     const topic = isWhoIs ? "about" : "greeting";
     return { language: lang, text, topic, options: getOptions(topic) };
+  }
+
+  // 1.4 Asking about him in general
+  if (/(tell me about him|about him|introduce him|what kind of developer|describe him|\bwho is he\b|عرفني بيه|كلمني عنه|هو مين)/i.test(input)) {
+    const topic = "about";
+    return { language: lang, text: base.whoIs, topic, options: getOptions(topic) };
   }
 
   // 1.5 Any named project in the message
@@ -113,7 +119,7 @@ export function buildResponse(
     || /(hard.?nona|هارد نونا|هاردنونا)/i.test(input);
 
   // 1.6 A request for a link or demo, with no project named: give one live link
-  if (/(\blink\b|\bdemo\b|\burl\b|رابط|لينك|ديمو)/i.test(input) && !namedProject) {
+  if (/(\blink\b|\bdemo\b|\burl\b|رابط|لينك|ديمو|(see|show|view).{0,25}\blive\b)/i.test(input) && !namedProject) {
     const showcase = pFor("funzone") || pFor("selvaFrontend") || pFor("hardnona");
     if (showcase && showcase.demo) {
       const topic = "project_demo";
@@ -125,7 +131,7 @@ export function buildResponse(
   }
 
   // 2️⃣ Project Listing (View Projects / عرض المشاريع)
-  if (/(view projects|\bprojects?\b|عرض المشاريع|آخر المشاريع|latest projects|portfolio|اعمال|مشاريع|اريني|وريني|ورينى|ورينا|شوفنا|سابقة اعمال)/i.test(input)) {
+  if (/(view projects|what has he built|what did he build|has he built|\bprojects?\b|عرض المشاريع|آخر المشاريع|latest projects|portfolio|اعمال|مشاريع|اريني|وريني|ورينى|ورينا|شوفنا|سابقة اعمال)/i.test(input)) {
     const topic = "projects_list";
     const projectNames = Object.values(pK).map(p => p.title).join(", ");
     const text = lang === "en" 
@@ -135,7 +141,7 @@ export function buildResponse(
   }
 
   // 3️⃣ Skills & Technical Depth
-  if (!namedProject && /(skill|مهاره|شاطر|بيعرف|تعرف|تقنيات|tools|stack|تقني|بيستخدم|technical skills|تفاصيل الفول ستاك|full stack details|deep skills|قدرات|بيعرف يعمل ايه)/i.test(input)) {
+  if (!namedProject && /(skill|good at|technologies|what can he do|مهاره|شاطر|بيعرف|تعرف|تقنيات|tools|stack|تقني|بيستخدم|technical skills|تفاصيل الفول ستاك|full stack details|deep skills|قدرات|بيعرف يعمل ايه)/i.test(input)) {
     const isDeep = /(تفاصيل|deep|expert|architecture|how|details|full stack|عمق)/i.test(input);
     if (isDeep) {
       const text = lang === "en" 
@@ -151,8 +157,17 @@ export function buildResponse(
     return { language: lang, text, topic: "skills_summary", options: getOptions("skills_summary") };
   }
 
+  // 3.25 Years of experience
+  if (/(how many years|how long has he|years of experience|years in the field|coding for|كام سنة|بقاله قد ايه|خبرته كام)/i.test(input)) {
+    const topic = "years";
+    const text = lang === "en"
+      ? "Shireff has more than five years of professional experience building web applications: React and Next.js front ends in TypeScript, Node and Express APIs, MongoDB and Postgres, plus the testing and deployment around them."
+      : "شريف عنده أكتر من خمس سنين خبرة عملية في بناء تطبيقات الويب: واجهات React وNext.js بـTypeScript، وAPIs بـNode وExpress، وMongoDB وPostgres، ومعاها الاختبارات والنشر.";
+    return { language: lang, text, topic, options: getOptions("experience") };
+  }
+
   // 3.3 Experience and employers
-  if (/(\bexperience\b|career|employer|companies|\bworked\b|job history|اشتغل|خبرة|شركات)/i.test(input)) {
+  if (/(\bexperience\b|career|employer|companies|\bworked\b|job history|work history|employment|اشتغل|خبرة|شركات)/i.test(input)) {
     const topic = "experience";
     return { language: lang, text: base.career, topic, options: getOptions(topic) };
   }
@@ -167,7 +182,7 @@ export function buildResponse(
   }
 
   // 3.9 References and recommendations
-  if (/(reference|references|recommend|recommendation|testimonial|رشحه|رشحوني|توصية|توصيات|ريفرنس)/i.test(input)) {
+  if (/(reference|references|recommend|recommendation|testimonial|former colleague|colleague|رشحه|رشحوني|توصية|توصيات|ريفرنس)/i.test(input)) {
     const topic = "references";
     const text = lang === "en"
       ? "Recommendations from people Shireff has worked with are on the Recommendations page of this site, /recommendations, in their own words. For a reference he can put you in touch directly: email shireffn369@gmail.com."
@@ -176,7 +191,7 @@ export function buildResponse(
   }
 
   // 3.5 Contact and hiring
-  if (/(\bcontact\b|\bemail\b|whatsapp|\breach\b|\bhire\b|تواصل|ايميل|إيميل|واتساب|جيميل|كلمني)/i.test(input)) {
+  if (/(\bcontact\b|\bemail\b|whatsapp|\breach\b|in touch|\bhire\b|تواصل|ايميل|إيميل|واتساب|جيميل|كلمني)/i.test(input)) {
     const topic = "contact";
     const text = lang === "en"
       ? "You can reach Shireff at shireffn369@gmail.com, on WhatsApp at +201274068946, or through the contact form at /contact on this site. Email is the fastest."
@@ -185,16 +200,16 @@ export function buildResponse(
   }
 
   // 3.6 Availability, remote work and relocation
-  if (/(\bavailable\b|availability|freelance|full.?time|remote|relocat|\bvisa\b|\bbased\b|\bwhere\b|متاح|فريلانس|فريلانسر|وظيفة|ريموت|تأشيرة|فيزا|بره مصر|مقره|فين)/i.test(input)) {
+  if (/(\bavailable\b|availability|freelance|full.?time|remote|relocat|contract|looking for a job|\bvisa\b|\bbased\b|\bwhere\b|dubai|دبي|gulf|خليج|in egypt|from egypt|another country|متاح|فريلانس|فريلانسر|وظيفة|ريموت|تأشيرة|فيزا|بره مصر|في مصر|مقره|فين)/i.test(input)) {
     const topic = "availability";
     const text = lang === "en"
-      ? "Shireff is open to full-time roles and to freelance projects. He is based in Fayoum, Egypt and works remotely; he can also work on-site in Egypt, or abroad if the employer handles relocation and the visa. For anything concrete, email shireffn369@gmail.com."
-      : "شريف متاح لشغل full-time وللفريلانس. مقره في الفيوم في مصر ويشتغل ريموت، ويقدر يشتغل أون سايت في مصر، أو بره مصر لو الشركة هي اللي تتعامل مع السفر والتأشيرة. لأي تفاصيل، ابعت على shireffn369@gmail.com.";
+      ? "Shireff is open to full-time roles and to freelance projects. He is based in Fayoum, Egypt and works remotely, and he can also work on-site in Egypt. On roles abroad, his position is that he is open to on-site roles in the Gulf where the employer sponsors the visa. That is his stance on the kind of role he will take, not a promise to relocate. For anything concrete, email shireffn369@gmail.com."
+      : "شريف متاح لشغل full-time وللفريلانس. مقره في الفيوم في مصر ويشتغل ريموت، ويقدر كمان يشتغل أون سايت في مصر. بالنسبة للشغل بره مصر، موقفه إنه منفتح على وظايف أون سايت في الخليج لو الشركة هي اللي تتعامل مع التأشيرة. ده موقفه من نوع الوظيفة اللي يقبلها، مش وعد بالسفر. لأي تفاصيل، ابعت على shireffn369@gmail.com.";
     return { language: lang, text, topic, options: getOptions(topic) };
   }
 
   // 3.7 Rates, salary and budget - he does not publish numbers
-  if (/(\brate\b|rates|price|pricing|salary|cost|budget|سعر|أسعار|اسعار|تكلفة|راتب|ميزانية|فلوس)/i.test(input)) {
+  if (/(\brate\b|rates|price|pricing|salary|cost|budget|charge|charges|how much|سعر|أسعار|اسعار|تكلفة|راتب|ميزانية|فلوس|بياخد كام|بكام)/i.test(input)) {
     const topic = "rates";
     const text = lang === "en"
       ? "Shireff does not publish rates or a salary figure, and I will not guess one. Send the scope, the timeline and the role to shireffn369@gmail.com and he will come back with a number."
@@ -307,7 +322,8 @@ export function buildResponse(
   // know and offers the contact address.
   const words = (value: string) =>
     value.toLowerCase().split(/[^a-z0-9\u0600-\u06FF]+/).filter((w) => w.length > 2);
-  const query = words(input);
+  const STOP = new Set(["the","and","for","with","his","her","him","she","you","your","can","could","would","should","what","when","where","which","who","how","why","does","did","are","was","were","will","have","has","had","that","this","these","those","from","about","into","there","here","they","them","our","out","any","some","not","but","all","just","very","more","most","much","many","please","tell","give","show","know","want","need","like","get","got","make","made","also","its","it's","than","then","been","being","one","two","use","used","using","sure","okay","yes"]);
+  const query = words(input).filter((w) => !STOP.has(w));
   const scoreOf = (text: string) => {
     const hay = words(text);
     let score = 0;
@@ -336,7 +352,7 @@ export function buildResponse(
     if (s > best.score) best = { text: candidate.text, score: s };
   }
 
-  if (best.score >= 4) {
+  if (best.score >= 6) {
     return {
       language: lang,
       text: best.text,
