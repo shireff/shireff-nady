@@ -55,6 +55,17 @@ export function buildResponse(
   const input = normalizeInput(rawMessage || "");
   const base = generalKnowledge[lang];
   const pK = projectsKnowledge[lang];
+  // The knowledge keys are funzoneFrontend, funzoneBackend, oura,
+  // selvaFrontend, selvaBackend, hardNonaFrontend, hardNonaBackend. The short
+  // ids used by the intents have to be mapped onto them or every project
+  // branch below silently never matches.
+  const PROJ_KEYS: Record<string, string> = {
+    funzone: "funzoneFrontend",
+    oura: "oura",
+    selva: "selvaFrontend",
+    hardnona: "hardNonaFrontend",
+  };
+  const pFor = (id: string) => pK[PROJ_KEYS[id] || id];
   const sK = skillsKnowledge[lang];
 
   const lastAssistant = [...(history || [])]
@@ -168,8 +179,8 @@ export function buildResponse(
 
   // 4.0 Technical comparison between two named projects
   if (/(compare|\bvs\b|versus|difference|مقارنة|قارن|الفرق)/i.test(input) && mentioned.length >= 2) {
-    const first = pK[mentioned[0]];
-    const second = pK[mentioned[1]];
+    const first = pFor(mentioned[0]);
+    const second = pFor(mentioned[1]);
     if (first && second) {
       const describe = (p: { title: string; techStack: string[]; role: string; demo?: string }) =>
         `${p.title}\n  Stack: ${p.techStack.join(", ")}\n  Role: ${p.role}\n  Live: ${p.demo || (lang === "en" ? "no public demo" : "مفيش ديمو عام")}`;
@@ -182,8 +193,8 @@ export function buildResponse(
   const isAskingDemo = /(demo|ديمو|رابط|لينك|link|view|live)/i.test(input);
   const isAskingChallenges = /(challenge|تحدي|صعب|problem|مشكله|solve)/i.test(input);
 
-  if (currentProjId && pK[currentProjId]) {
-    const p = pK[currentProjId];
+  if (currentProjId && pFor(currentProjId)) {
+    const p = pFor(currentProjId);
     if (isAskingDemo) {
       const topic = "project_demo";
       return {
@@ -217,8 +228,8 @@ export function buildResponse(
       };
     }
 
-    if (currentProjId && pK[currentProjId]) {
-  const p = pK[currentProjId];
+    if (currentProjId && pFor(currentProjId)) {
+  const p = pFor(currentProjId);
   if (/(story|قصة|details)/i.test(input)) {
     const topic = "project_story";
     return {
