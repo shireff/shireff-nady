@@ -234,7 +234,7 @@ export async function POST(request: NextRequest) {
       "experience", "skills_summary", "skills_deep", "projects_list",
       "project_details", "project_demo", "project_challenges", "project_story", "project_compare",
     ];
-    if (intent && SPECIFIC_TOPICS.indexOf(intent.topic) !== -1) {
+    if (intent && intent.topic && SPECIFIC_TOPICS.indexOf(intent.topic) !== -1) {
       return NextResponse.json({
         response: intent.text,
         language,
