@@ -227,7 +227,25 @@ export async function POST(request: NextRequest) {
       console.warn("⚠️ Error fetching backend data for context:", fetchError);
     }
 
-    // 3. Answer from the portfolio's own live records first.
+    // 3. A specific intent answer wins over the generic live-data card, so
+    // project and comparison questions reach the intent engine first.
+    const SPECIFIC_TOPICS = [
+      "about", "contact", "availability", "rates", "cv", "references",
+      "experience", "skills_summary", "skills_deep", "projects_list",
+      "project_details", "project_demo", "project_challenges", "project_story", "project_compare",
+    ];
+    if (intent && SPECIFIC_TOPICS.indexOf(intent.topic) !== -1) {
+      return NextResponse.json({
+        response: intent.text,
+        language,
+        topic: intent.topic,
+        options: intent.options,
+        projectId: intent.projectId,
+        source: "intent",
+      });
+    }
+
+    // 4. Fall back to the portfolio's own live records.
     const liveAnswer = buildLiveAnswer(message, language, projectsData, experiencesData);
     if (liveAnswer) {
       return NextResponse.json({
@@ -285,4 +303,5 @@ export async function POST(request: NextRequest) {
     });
   }
 }
+
 
