@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Shireff Nady",
   title: "Front-End Developer | Web Developer | JavaScript & React Expert",
   description:
-    "Shireff Nady - Expert Front-End Developer specializing in React.js, Next.js, TypeScript, and modern web technologies. Building fast, accessible web applications.",
+    "Shireff Nady is a Senior Front-End Developer in Egypt who builds web applications with React, Next.js and TypeScript.",
   url: "https://www.shireff.dev",
   ogImage: "https://www.shireff.dev/og-image.jpg",
   locale: "en_US",
@@ -29,126 +29,7 @@ export const siteConfig = {
     linkedin: "https://www.linkedin.com/in/shireffnady",
   },
   seo: {
-    keywords: [
-      // Name Variations - English
-      "Shireff",
-      "Shireff Nady",
-      "Shireff N",
-      "Shireff Frontend",
-      "Shireff Nady Frontend",
-      "Shireff Developer",
-      "Shireff Nady Developer",
-      "Shireff Web Developer",
-      "Shireff Nady Web Developer",
-      "Shireff React",
-      "Shireff Nady React",
-      "Shireff Next.js",
-      "Shireff Nady Next.js",
-      "Shireff Portfolio",
-      "Shireff Nady Portfolio",
-
-      // Name Variations - Arabic
-      "شريف",
-      "شريف نادي",
-      "شريف نادى",
-      "شريف ن",
-      "شريف مطور",
-      "شريف نادي مطور",
-      "شريف نادى مطور",
-      "شريف فرونت اند",
-      "شريف نادي فرونت اند",
-      "شريف نادى فرونت اند",
-      "شريف ويب",
-      "شريف نادي ويب",
-      "شريف نادى ويب",
-      "شريف ريأكت",
-      "شريف نادي ريأكت",
-      "شريف نادى ريأكت",
-
-      // Job Titles - English
-      "Front-End Developer Egypt",
-      "Frontend Developer Egypt",
-      "React Developer Egypt",
-      "Next.js Developer Egypt",
-      "TypeScript Developer",
-      "JavaScript Expert",
-      "JavaScript Developer Egypt",
-      "Web Developer Egypt",
-      "UI Developer Egypt",
-      "Full Stack Developer Egypt",
-      "Software Engineer Egypt",
-      "Web Engineer Egypt",
-
-      // Job Titles - Arabic
-      "مطور فرونت اند",
-      "مطور واجهات امامية",
-      "مطور ويب",
-      "مطور مواقع",
-      "مطور ريأكت",
-      "مطور جافاسكريبت",
-      "مبرمج مواقع",
-      "مبرمج ويب",
-      "مهندس برمجيات",
-      "مطور فرونت اند مصر",
-      "مطور ويب مصر",
-
-      // Technologies
-      "React Developer",
-      "React.js Developer",
-      "Next.js Developer",
-      "Next.js Expert",
-      "TypeScript Developer",
-      "JavaScript Developer",
-      "Node.js Developer",
-      "Express.js Developer",
-      "Tailwind CSS Developer",
-      "Redux Developer",
-      "Redux Toolkit",
-
-      // Skills & Services
-      "Responsive Web Design",
-      "Modern Web Development",
-      "Web Performance Optimization",
-      "SEO Expert",
-      "SEO Optimization",
-      "Accessibility WCAG",
-      "Progressive Web Apps",
-      "PWA Developer",
-      "React Hooks",
-      "Server Side Rendering",
-      "SSR Next.js",
-      "Static Site Generation",
-      "REST API Development",
-      "API Integration",
-
-      // Location Based
-      "Egypt Developer",
-      "Egyptian Developer",
-      "Cairo Developer",
-      "Freelance Developer Egypt",
-      "Remote Developer Egypt",
-      "مطور مصري",
-      "مبرمج مصري",
-      "فريلانسر مصر",
-
-      // Portfolio & Projects
-      "Web Developer Portfolio",
-      "Frontend Portfolio",
-      "React Portfolio",
-      "Developer Portfolio Egypt",
-      "معرض اعمال مطور",
-      "بورتفوليو مطور",
-
-      // Long-tail Keywords
-      "Hire React Developer Egypt",
-      "Hire Frontend Developer",
-      "Freelance React Developer",
-      "Freelance Next.js Developer",
-      "Professional Web Developer",
-      "Experienced Frontend Developer",
-      "توظيف مطور ويب",
-      "توظيف مطور فرونت اند",
-    ],
+    keywords: [],
     structuredData: {
       foundingYear: 2020,
       experienceYears: 5,
@@ -245,3 +126,4 @@ export const siteConfig = {
 };
 
 export type SiteConfig = typeof siteConfig;
+

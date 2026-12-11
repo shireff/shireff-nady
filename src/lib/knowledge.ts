@@ -184,9 +184,9 @@ export interface GeneralKnowledge {
 export const generalKnowledge: Record<Lang, GeneralKnowledge> = {
   en: {
     intro: "👋 Hello! I'm Shireff’s digital assistant. Dive in to explore his projects, skills, or even technical comparisons with ease.",
-    whoIs: "Shireff is a Senior Front-End Engineer & UI/UX Architect with 6+ years of experience delivering high-performance, scalable digital systems for global brands. He specializes in React, Next.js, and modern TypeScript-driven architectures.",
+    whoIs: "Shireff is a Senior Front-End Engineer with more than five years of experience building web applications with React, Next.js and TypeScript.",
     no_demo: "🔒 This project doesn't have a public demo yet, but I can guide you through its architecture, design patterns, and tech decisions.",
-    career: "He has a proven track record at companies like Digital Innovations and Appy, leading enterprise UI architectures, optimizing performance, and mentoring teams to craft maintainable and scalable systems.",
+    career: "He is a Senior Front-End Engineer at Appy since November 2022. Before that he was a Front-End Developer and Technical Mentor at Instant, from July 2021 to November 2022. He is also a co-founder of Rafski, where he leads the software side.",
     skills_intro: "Shireff commands a robust, modern web stack optimized for speed, scalability, and cutting-edge UX:",
     skills: [
       "✅ Front-End: React, Next.js 14, TypeScript, TailwindCSS, shadcn/ui",
@@ -200,9 +200,9 @@ export const generalKnowledge: Record<Lang, GeneralKnowledge> = {
   },
   ar: {
     intro: "👋 أهلاً بيك! أنا المساعد الرقمي لشريف. تقدر تستكشف مشاريعه، مهاراته، أو حتى مقارناته التقنية بسهولة.",
-    whoIs: "شريف هو مهندس واجهات أمامية أول (Senior) ومعماري UI/UX بخبرة أكثر من 6 سنين، متخصص في بناء أنظمة رقمية عالية الأداء وقابلة للتوسع للشركات العالمية. خبرته تركز على React، Next.js، وTypeScript.",
+    whoIs: "شريف مهندس واجهات أمامية أول (Senior) بخبرة أكثر من خمس سنين في بناء تطبيقات الويب باستخدام React وNext.js وTypeScript.",
     no_demo: "🔒 المشروع ده مش متاح كـ ديمو عام حالياً، بس أقدر أشرحلك معمارته، نماذج التصميم، وقرارات التقنية اللي اتاخدت.",
-    career: "لديه سجل قوي في شركات زي Digital Innovations و Appy، حيث قاد تصميم واجهات المستخدم للمشاريع الكبيرة، حسّن الأداء، ودرّب الفرق لبناء أنظمة قابلة للصيانة والتوسع.",
+    career: "شريف سينيور فرونت إند في Appy من نوفمبر ٢٠٢٢. وقبلها كان فرونت إند ديفيلوبر ومرشد تقني في Instant من يوليو ٢٠٢١ إلى نوفمبر ٢٠٢٢. وهو أيضاً أحد مؤسسي Rafski ومسؤول عن الجانب التقني فيه.",
     skills_intro: "شريف بيتقن مجموعة أدوات قوية مصممة لأداء مثالي وتجربة مستخدم متقدمة:",
     skills: [
       "✅ الواجهات الأمامية: React, Next.js 14, TypeScript, TailwindCSS, shadcn/ui",
@@ -239,4 +239,5 @@ export const knowledge: Record<Lang, FullKnowledge> = {
     skills: skillsKnowledge.ar
   }
 };
+
 

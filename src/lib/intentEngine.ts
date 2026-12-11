@@ -55,6 +55,17 @@ export function buildResponse(
   const input = normalizeInput(rawMessage || "");
   const base = generalKnowledge[lang];
   const pK = projectsKnowledge[lang];
+  // The knowledge keys are funzoneFrontend, funzoneBackend, oura,
+  // selvaFrontend, selvaBackend, hardNonaFrontend, hardNonaBackend. The short
+  // ids used by the intents have to be mapped onto them or every project
+  // branch below silently never matches.
+  const PROJ_KEYS: Record<string, string> = {
+    funzone: "funzoneFrontend",
+    oura: "oura",
+    selva: "selvaFrontend",
+    hardnona: "hardNonaFrontend",
+  };
+  const pFor = (id: string) => pK[PROJ_KEYS[id] || id];
   const sK = skillsKnowledge[lang];
 
   const lastAssistant = [...(history || [])]
@@ -88,8 +99,8 @@ export function buildResponse(
   };
 
   // 1️⃣ Greetings & Who is Shireff
-  if (/(hello|hi|hey|مرحبا|اهلا|السلام|ازيك|مين شريف|who is|شريف|نفسك|identity)/i.test(input)) {
-    const isWhoIs = /(مين شريف|who is|yourself|نفسك|شريف|entity)/i.test(input);
+  if (/(\bhello\b|\bhi\b|\bhey\b|مرحبا|اهلا|أهلا|السلام عليكم|ازيك|مين شريف|\bwho is\b|نفسك|\bidentity\b)/i.test(input)) {
+    const isWhoIs = /(مين شريف|\bwho is\b|yourself|نفسك|\bidentity\b)/i.test(input);
     const text = isWhoIs ? base.whoIs : base.intro;
     const topic = isWhoIs ? "about" : "greeting";
     return { language: lang, text, topic, options: getOptions(topic) };
@@ -122,18 +133,68 @@ export function buildResponse(
     return { language: lang, text, topic: "skills_summary", options: getOptions("skills_summary") };
   }
 
+  // 3.5 Contact and hiring
+  if (/(\bcontact\b|\bemail\b|whatsapp|\breach\b|\bhire\b|تواصل|ايميل|إيميل|واتساب|جيميل|كلمني)/i.test(input)) {
+    const topic = "contact";
+    const text = lang === "en"
+      ? "You can reach Shireff at shireffn369@gmail.com, on WhatsApp at +201274068946, or through the contact form at /contact on this site. Email is the fastest."
+      : "تقدر تتواصل مع شريف على الإيميل shireffn369@gmail.com، أو واتساب على +201274068946، أو من فورم التواصل على /contact. الإيميل أسرع طريقة.";
+    return { language: lang, text, topic, options: getOptions(topic) };
+  }
+
+  // 3.6 Availability, remote work and relocation
+  if (/(\bavailable\b|availability|freelance|full.?time|\bremote\b|relocat|\bvisa\b|متاح|فريلانس|فريلانسر|وظيفة|ريموت|تأشيرة|فيزا|بره مصر)/i.test(input)) {
+    const topic = "availability";
+    const text = lang === "en"
+      ? "Shireff is open to full-time roles and to freelance projects. He is based in Fayoum, Egypt and works remotely; he can also work on-site in Egypt, or abroad if the employer handles relocation and the visa. For anything concrete, email shireffn369@gmail.com."
+      : "شريف متاح لشغل full-time وللفريلانس. مقره في الفيوم في مصر ويشتغل ريموت، ويقدر يشتغل أون سايت في مصر، أو بره مصر لو الشركة هي اللي تتعامل مع السفر والتأشيرة. لأي تفاصيل، ابعت على shireffn369@gmail.com.";
+    return { language: lang, text, topic, options: getOptions(topic) };
+  }
+
+  // 3.7 Rates, salary and budget - he does not publish numbers
+  if (/(\brate\b|rates|price|pricing|salary|cost|budget|سعر|أسعار|اسعار|تكلفة|راتب|ميزانية|فلوس)/i.test(input)) {
+    const topic = "rates";
+    const text = lang === "en"
+      ? "Shireff does not publish rates or a salary figure, and I will not guess one. Send the scope, the timeline and the role to shireffn369@gmail.com and he will come back with a number."
+      : "شريف مش بينشر أسعار ولا أرقام رواتب، وأنا مش هخمّن. ابعت تفاصيل الشغل والمدة والوظيفة على shireffn369@gmail.com وهو هيرجعلك برقم.";
+    return { language: lang, text, topic, options: getOptions(topic) };
+  }
+
+  // 3.8 CV
+  if (/(\bcv\b|\bresume\b|سيرة|سيره|السيفي|السي في)/i.test(input)) {
+    const topic = "cv";
+    const text = lang === "en"
+      ? "The MY RESUME button at the top of this site opens Shireff's CV. If you need it sent directly, email shireffn369@gmail.com and he will send the PDF."
+      : "زرار MY RESUME في أول الموقع بيفتح السيرة الذاتية. ولو عايزها تتبعتلك مباشرة، ابعت على shireffn369@gmail.com وهو هيبعتلك الـ PDF.";
+    return { language: lang, text, topic, options: getOptions(topic) };
+  }
+
   // 4️⃣ Project Context
-  let detectedProjId = "";
-  if (/(funzone|فنزون)/i.test(input)) detectedProjId = "funzone";
-  else if (/(oura|اورا|أورا)/i.test(input)) detectedProjId = "oura";
-  else if (/(selva|سيلفا)/i.test(input)) detectedProjId = "selva";
+  const mentioned: string[] = [];
+  if (/(funzone|فنزون)/i.test(input)) mentioned.push("funzone");
+  if (/(oura|اورا|أورا)/i.test(input)) mentioned.push("oura");
+  if (/(selva|سيلفا)/i.test(input)) mentioned.push("selva");
+  if (/(hard.?nona|هارد نونا|هاردنونا)/i.test(input)) mentioned.push("hardnona");
+  const detectedProjId = mentioned.length ? mentioned[0] : "";
+
+  // 4.0 Technical comparison between two named projects
+  if (/(compare|\bvs\b|versus|difference|مقارنة|قارن|الفرق)/i.test(input) && mentioned.length >= 2) {
+    const first = pFor(mentioned[0]);
+    const second = pFor(mentioned[1]);
+    if (first && second) {
+      const describe = (p: { title: string; techStack: string[]; role: string; demo?: string }) =>
+        `${p.title}\n  Stack: ${p.techStack.join(", ")}\n  Role: ${p.role}\n  Live: ${p.demo || (lang === "en" ? "no public demo" : "مفيش ديمو عام")}`;
+      const text = (lang === "en" ? "Technical comparison:\n\n" : "مقارنة تقنية:\n\n") + describe(first) + "\n\n" + describe(second);
+      return { language: lang, text, topic: "project_compare", projectId: mentioned[0], options: getOptions("project_details") };
+    }
+  }
 
   const currentProjId = detectedProjId || lastProjId;
   const isAskingDemo = /(demo|ديمو|رابط|لينك|link|view|live)/i.test(input);
   const isAskingChallenges = /(challenge|تحدي|صعب|problem|مشكله|solve)/i.test(input);
 
-  if (currentProjId && pK[currentProjId]) {
-    const p = pK[currentProjId];
+  if (currentProjId && pFor(currentProjId)) {
+    const p = pFor(currentProjId);
     if (isAskingDemo) {
       const topic = "project_demo";
       return {
@@ -160,15 +221,15 @@ export function buildResponse(
       const topic = "project_details";
       return {
         language: lang,
-        text: `${p.title}\n\n${p.description}\n\nStack: ${p.techStack.join(", ")}\nRole: ${p.role}`,
+        text: `${p.title}\n\n${p.description}\n\nStack: ${p.techStack.join(", ")}\nRole: ${p.role}${p.demo ? `\nLive: ${p.demo}` : ""}`,
         topic,
         projectId: currentProjId,
         options: getOptions(topic)
       };
     }
 
-    if (currentProjId && pK[currentProjId]) {
-  const p = pK[currentProjId];
+    if (currentProjId && pFor(currentProjId)) {
+  const p = pFor(currentProjId);
   if (/(story|قصة|details)/i.test(input)) {
     const topic = "project_story";
     return {
@@ -209,4 +270,5 @@ export function buildResponse(
     options: getOptions(topic)
   };
 }
+
 

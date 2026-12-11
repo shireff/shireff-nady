@@ -2,12 +2,16 @@
 
 import { useState, useEffect } from "react";
 import { useFCM } from "@/hooks/useFCM";
+import { useAppSelector } from "@/store/hooks";
 import { Bell, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export const NotificationPrompt = () => {
     const { permission, requestPermission } = useFCM();
     const [showPrompt, setShowPrompt] = useState(false);
+    // The card is fixed to the bottom-right corner, the same place the AI
+    // assistant opens, so it must never sit on top of the chat input.
+    const aiOpen = useAppSelector((state) => state.ai?.isOpen);
 
     useEffect(() => {
         // Show prompt after 5 seconds if permission is default
@@ -19,7 +23,7 @@ export const NotificationPrompt = () => {
         }
     }, [permission]);
 
-    if (permission !== "default" || !showPrompt) return null;
+    if (permission !== "default" || !showPrompt || aiOpen) return null;
 
     return (
         <AnimatePresence>
@@ -72,3 +76,4 @@ export const NotificationPrompt = () => {
         </AnimatePresence>
     );
 };
+
