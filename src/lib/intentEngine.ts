@@ -65,7 +65,7 @@ export function buildResponse(
     selva: "selvaFrontend",
     hardnona: "hardNonaFrontend",
   };
-  const pFor = (id: string) => pK[PROJ_KEYS[id] || id];
+  const pFor = (id: string): any => pK[PROJ_KEYS[id] || id];
   const sK = skillsKnowledge[lang];
 
   const lastAssistant = [...(history || [])]
@@ -107,7 +107,7 @@ export function buildResponse(
   }
 
   // 2️⃣ Project Listing (View Projects / عرض المشاريع)
-  if (/(view projects|عرض المشاريع|آخر المشاريع|latest projects|portfolio|اعمال|مشاريع|اريني|وريني|ورينى|ورينا|شوفنا|سابقة اعمال)/i.test(input)) {
+  if (/(view projects|\bprojects?\b|عرض المشاريع|آخر المشاريع|latest projects|portfolio|اعمال|مشاريع|اريني|وريني|ورينى|ورينا|شوفنا|سابقة اعمال)/i.test(input)) {
     const topic = "projects_list";
     const projectNames = Object.values(pK).map(p => p.title).join(", ");
     const text = lang === "en" 
@@ -133,6 +133,30 @@ export function buildResponse(
     return { language: lang, text, topic: "skills_summary", options: getOptions("skills_summary") };
   }
 
+  // 3.3 Experience and employers
+  if (/(\bexperience\b|career|employer|companies|\bworked\b|job history|اشتغل|خبرة|شركات)/i.test(input)) {
+    const topic = "experience";
+    return { language: lang, text: base.career, topic, options: getOptions(topic) };
+  }
+
+  // 3.4 What he does, in one line
+  if (/(what does he do|what do you do|what is his job|job description|بيعمل ايه|بيشتغل ايه|شغله ايه)/i.test(input)) {
+    const topic = "about";
+    const text = lang === "en"
+      ? "Shireff builds web applications end to end: React and Next.js front ends in TypeScript, Node and Express APIs, MongoDB and Postgres behind them, plus the testing and deployment that keeps them running. Day to day that is turning a design or a business need into a working, maintainable product."
+      : "شريف بيبني تطبيقات ويب من الأول للآخر: واجهات React وNext.js بـ TypeScript، وAPIs بـ Node وExpress، وقواعد بيانات MongoDB وPostgres، ومعاها الاختبارات والنشر. يعني بيحوّل التصميم أو احتياج البيزنس لمنتج شغّال وقابل للصيانة.";
+    return { language: lang, text, topic, options: getOptions(topic) };
+  }
+
+  // 3.9 References and recommendations
+  if (/(reference|references|recommend|recommendation|testimonial|رشحه|رشحوني|توصية|توصيات|ريفرنس)/i.test(input)) {
+    const topic = "references";
+    const text = lang === "en"
+      ? "Recommendations from people Shireff has worked with are on the Recommendations page of this site, /recommendations, in their own words. For a reference he can put you in touch directly: email shireffn369@gmail.com."
+      : "توصيات الناس اللي اشتغل معاهم موجودة في صفحة Recommendations في الموقع على /recommendations، بكلامهم هم. ولو عايز ريفرنس مباشر، ابعت على shireffn369@gmail.com وهو يوصلك بيهم.";
+    return { language: lang, text, topic, options: getOptions(topic) };
+  }
+
   // 3.5 Contact and hiring
   if (/(\bcontact\b|\bemail\b|whatsapp|\breach\b|\bhire\b|تواصل|ايميل|إيميل|واتساب|جيميل|كلمني)/i.test(input)) {
     const topic = "contact";
@@ -143,7 +167,7 @@ export function buildResponse(
   }
 
   // 3.6 Availability, remote work and relocation
-  if (/(\bavailable\b|availability|freelance|full.?time|\bremote\b|relocat|\bvisa\b|متاح|فريلانس|فريلانسر|وظيفة|ريموت|تأشيرة|فيزا|بره مصر)/i.test(input)) {
+  if (/(\bavailable\b|availability|freelance|full.?time|remote|relocat|\bvisa\b|\bbased\b|\bwhere\b|متاح|فريلانس|فريلانسر|وظيفة|ريموت|تأشيرة|فيزا|بره مصر|مقره|فين)/i.test(input)) {
     const topic = "availability";
     const text = lang === "en"
       ? "Shireff is open to full-time roles and to freelance projects. He is based in Fayoum, Egypt and works remotely; he can also work on-site in Egypt, or abroad if the employer handles relocation and the visa. For anything concrete, email shireffn369@gmail.com."
