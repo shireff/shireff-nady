@@ -41,3 +41,5 @@ yarn-error.log*
 next-env.d.ts
 google-indexing-credentials.json
     
+
+# touched 2026-12-14 to re-trigger the Vercel build; no ignore rules changed
