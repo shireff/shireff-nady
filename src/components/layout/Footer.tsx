@@ -64,6 +64,9 @@ export default function Footer() {
               <ShieldCheck size={12} className="text-blue-500" />
               Evidence-Based Portfolio
             </Link>
+            <Link href="/privacy/strict-mode-uploader" className="text-[10px] font-black uppercase tracking-widest text-zinc-500 hover:text-blue-400 transition-all">
+              Privacy
+            </Link>
           </div>
           <p className="text-zinc-500 text-sm">
             Designed and built with Next.js & Tailwind CSS
