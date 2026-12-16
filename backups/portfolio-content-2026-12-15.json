@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "kind": "public-site-content",
+  "note": "Public content snapshot of shireff.dev, built only from fields the public site already serves. Not a restore archive: the full backup (all collections, restorable) stays in the dashboard and its Supabase bucket.",
+  "source": "https://api.shireff.dev public endpoints",
+  "capturedAt": "2026-12-15T11:51:30Z",
+  "counts": {
+    "projects": 22,
+    "servicesEn": 4,
+    "servicesAr": 4,
+    "recommendations": 6,
+    "experiences": 2
+  },
+  "data": {
+    "projects": [
+      {
+        "title": "nestating",
+        "category": "nextjs",
+        "desc": "Modern real estate and property management web platform designed to provide users with a seamless experience for exploring, listing, and managing housing opportunities. The project focuses on delivering a structured and responsive interface that supports property discovery, user interactions, and streamlined navigation across real estate services. It demonstrates the use of modern front-end technologies combined with scalable system architecture to build a production-ready platform for real-world property solutions.",
+        "img": "https://res.cloudinary.com/dhz0pkov6/image/upload/v1772404997/portfolio/yd9wvxhpk57lfgs5bv2u.png",
+        "demo": "https://www.nestating.com/",
+        "git": "",
+        "isFeatured": true
+      },
+      {
+        "title": "nestating server",
+        "category": "nodejs",
+        "desc": "Backend API documentation platform for a NestJS-based server application deployed on a serverless infrastructure, providing structured and well-documented endpoints for authentication, data handling, and core business logic. The project demonstrates API-first architecture, clear endpoint organization, and scalable backend design, enabling seamless integration with frontend applications and third-party services through RESTful APIs.",
+        "img": "",
+        "demo": "https://nestating-server.vercel.app/api-docs/",
+        "git": "",
+        "isFeatured": true
+      },
+      {
+        "title": "hardnona",
+        "category": "nextjs",
+        "desc": "Modern web application designed to deliver a structured and responsive user experience through a clean and efficient interface. The project focuses on building a scalable frontend system with smooth navigation, reusable components, and optimized performance. It demonstrates the use of modern front-end development practices to create real-world web solutions with strong attention to usability, responsiveness, and maintainable code architecture.",
+        "img": "https://res.cloudinary.com/dhz0pkov6/image/upload/v1766301950/portfolio/iyve2fg5kfldwak1hc6f.png",
+        "demo": "https://hardnona.vercel.app",
+        "git": "",
+        "isFeatured": true
+      },
+      {
+        "title": "hardnona server",
+        "category": "nodejs",
+        "desc": "Backend API documentation platform for a full-stack application that provides structured endpoints for handling authentication, data operations, and core system workflows. The project demonstrates API-first development, clear endpoint organization, and integration between client and server layers. It reflects strong understanding of building scalable backend systems with proper documentation to support easy developer integration and real-world usage.",
+        "img": "",
+        "demo": "https://hardnona-backend.vercel.app/api-docs",
+        "git": "",
+        "isFeatured": true
+      },
+      {
+        "title": "floosak",
+        "category": "nextjs",
+        "desc": "Digital financial services web application designed to provide users with a seamless and secure platform for managing transactions and accessing online payment features. The project focuses on delivering a structured and responsive interface for handling financial operations such as transfers, payments, and account-related actions. It demonstrates the integration of modern front-end technologies with backend services to build a scalable and real-world fintech-oriented web solution.",
+        "img": "https://res.cloudinary.com/dhz0pkov6/image/upload/v1767580041/portfolio/qzu8w74oab4edeywbpmb.png",
+        "demo": "https://floosak.vercel.app/",
+        "git": "",
+        "isFeatured": false
+      },
+      {
+        "title": "Stockify",
+        "category": "nextjs",
+        "desc": "Full-stack inventory management web application designed to efficiently track, organize, and manage products, stock levels, and business operations through a clean and responsive interface. The project demonstrates real-time data handling, CRUD operations, and seamless client-server communication for managing inventory workflows. It reflects strong understanding of building scalable business systems using modern front-end technologies integrated with backend services and database-driven architecture.",
+        "img": "https://res.cloudinary.com/dhz0pkov6/image/upload/v1752316966/portfolio/cxsvzwbunwvkhtny6pgi.png",
+        "demo": "https://inventory-management-client-bay.vercel.app",
+        "git": "",
+        "isFeatured": false
+      },
+      {
+        "title": "funzone",
+        "category": "nextjs",
+        "desc": "Modern web application built to deliver a smooth, responsive, and intuitive user experience for interacting with a structured digital platform. The project focuses on clean UI design, efficient navigation, and seamless client-side performance to ensure a fast and user-friendly interface. It demonstrates the use of modern front-end development practices to build scalable and maintainable web applications with strong attention to usability and real-world deployment standards.",
+        "img": "https://res.cloudinary.com/dhz0pkov6/image/upload/v1760362695/portfolio/i8cvwtrfymqd2gpqapbh.png",
+        "demo": "https://funzone-frontend.vercel.app",
+        "git": "",
+        "isFeatured": true
+      },
+      {
+        "title": "funzone server",
+        "category": "nodejs",
+        "desc": "Backend API documentation platform for a full-stack application that provides structured and well-organized endpoints for interacting with core system features such as authentication, data management, and business logic. The project demonstrates API-first development principles, focusing on clear documentation, developer-friendly integration, and scalable backend architecture. It reflects strong understanding of RESTful API design and building production-ready backend systems with proper endpoint structuring and usability.",
+        "img": "",
+        "demo": "https://funzone-backend.vercel.app/api-docs/",
+        "git": "",
+        "isFeatured": true
+      },
+      {
+        "title": "oura",
+        "category": "nextjs",
+        "desc": "Modern frontend web application inspired by a health and wellness tracking ecosystem, designed to deliver a clean, responsive, and intuitive user experience. The project focuses on structured UI components, smooth navigation, and efficient state handling to present data and features in a user-friendly way. It demonstrates the use of modern front-end technologies to build scalable, performance-optimized web interfaces with real-world usability.",
+        "img": "https://res.cloudinary.com/dhz0pkov6/image/upload/v1759954113/portfolio/i6lgeuupvmkyxczrxwpv.png",
+        "demo": "https://oura-frontend.vercel.app",
+        "git": "",
+        "isFeatured": false
+      },
+      {
+        "title": "fast speed",
+        "category": "nextjs",
+        "desc": "High-performance web application designed to deliver fast and optimized user interactions through a lightweight and efficient front-end structure. The project focuses on speed optimization, responsive design, and smooth navigation to ensure minimal load time and enhanced user experience. It demonstrates the use of modern front-end development techniques and performance best practices to build scalable and fast-loading web applications suitable for real-world deployment.",
+        "img": "https://res.cloudinary.com/dhz0pkov6/image/upload/v1752334356/portfolio/sglt4kz579nlz5ekjcqv.png",
+        "demo": "https://fast-speed-one.vercel.app/home",
+        "git": "",
+        "isFeatured": false
+      },
+      {
+        "title": "selva nail shop",
+        "category": "Next.js",
+        "desc": "Modern e-commerce web application designed for showcasing beauty and nail care products through a clean, elegant, and responsive interface. The project features structured product displays, smooth navigation, and an engaging user experience tailored for online shopping in the beauty niche. It demonstrates the use of modern front-end technologies to build visually appealing and conversion-focused web applications with a strong emphasis on UI/UX design and real-world e-commerce functionality.",
+        "img": "https://res.cloudinary.com/dhz0pkov6/image/upload/v1752332805/portfolio/dxexpvkjhdgcupt8rqkx.png",
+        "demo": "https://selva-nail-shop.vercel.app",
+        "git": "",
+        "isFeatured": false
+      },
+      {
+        "title": "selva server",
+        "category": "nodejs",
+        "desc": "Full-stack web application built to manage and interact with backend services through a structured and efficient system. The project focuses on handling data operations, API integration, and smooth communication between client and server. It demonstrates practical implementation of backend logic combined with modern frontend interaction to deliver a scalable and maintainable web solution.",
+        "img": "",
+        "demo": "",
+        "git": "",
+        "isFeatured": false
+      },
+      {
+        "title": "PrepWise – AI Interview Practice Platform",
+        "category": "nextjs",
+        "desc": "AI-powered web application designed to help users prepare for technical and behavioral interviews through an interactive practice experience. The platform simulates real interview scenarios, allowing users to answer questions in a structured environment and improve their performance over time. It demonstrates the integration of modern front-end technologies with intelligent systems to deliver a realistic and engaging interview preparation experience.",
+        "img": "https://res.cloudinary.com/dhz0pkov6/image/upload/v1776265348/portfolio/Screenshot_2026-04-15_170127_tjydfy.png",
+        "demo": "https://interview-platform-chi-three.vercel.app/sign-in",
+        "git": "",
+        "isFeatured": false
+      },
+      {
+        "title": "Shoppy E-commerce",
+        "category": "nextjs",
+        "desc": "Full-stack authentication web application that implements secure user login and session management using modern authentication workflows. The project demonstrates the integration of protected routes, user credential handling, and session-based access control to ensure secure navigation across the application. It reflects strong understanding of authentication systems, API communication, and building real-world secure web applications using modern full-stack development practices.",
+        "img": "https://res.cloudinary.com/dhz0pkov6/image/upload/v1752314540/portfolio/jeslcby0edh8h41ap6qj.png",
+        "demo": "https://shoppy-ochre.vercel.app/auth/login",
+        "git": "",
+        "isFeatured": false
+      },
+      {
+        "title": "shoppy E-commerce Server",
+        "category": "nodejs",
+        "desc": "API documentation platform for a full-stack e-commerce backend that provides developers with structured and easy-to-use endpoints for managing products, users, orders, and authentication. The project demonstrates backend architecture design and API-first development principles, offering clear documentation that enables seamless integration with frontend or third-party applications. It reflects strong understanding of RESTful API design, scalability, and developer experience optimization for real-world applications.",
+        "img": "",
+        "demo": "",
+        "git": "",
+        "isFeatured": false
+      },
+      {
+        "title": "MyComputer2000",
+        "category": "react",
+        "desc": "Professional IT services and computer solutions web application designed to showcase and promote technical support offerings such as computer maintenance, networking solutions, and IT infrastructure services. The project features a structured and responsive interface that presents services in a clear and accessible way, enabling users to explore solutions and request support efficiently. It demonstrates the ability to build business-focused web platforms using modern front-end technologies with emphasis on usability, responsiveness, and real-world service presentation.",
+        "img": "https://res.cloudinary.com/dhz0pkov6/image/upload/v1752314531/portfolio/w3kg1to7it30okgjzb1k.png",
+        "demo": "https://mycomputer2000.vercel.app",
+        "git": "https://github.com/shireff/mycomputer2000",
+        "isFeatured": false
+      },
+      {
+        "title": "Puik Bags E-Commerce",
+        "category": "react",
+        "desc": "Modern e-commerce web application focused on showcasing and selling bags through a clean, responsive, and visually appealing interface. The project features organized product categories, detailed product views, and intuitive navigation that enhances the overall shopping experience. It demonstrates the use of modern front-end technologies to build scalable online store solutions, with an emphasis on UI/UX design, performance optimization, and real-world product presentation.",
+        "img": "https://res.cloudinary.com/dhz0pkov6/image/upload/v1752314480/portfolio/eh8mdifksh552ekfmpgp.png",
+        "demo": "https://puik-bags.vercel.app",
+        "git": "https://github.com/shireff/Puik-Bags-E-Commerce",
+        "isFeatured": false
+      },
+      {
+        "title": "Vicodin",
+        "category": "ui/ux",
+        "desc": "Modern landing page web application designed to present pharmaceutical or medical-related products through a clean, responsive, and user-focused interface. The project highlights structured content sections, engaging UI elements, and smooth navigation to enhance product visibility and user interaction. It demonstrates the use of modern front-end technologies to build high-conversion landing pages optimized for performance, accessibility, and real-world marketing use cases.",
+        "img": "https://res.cloudinary.com/dhz0pkov6/image/upload/v1776265418/portfolio/Screenshot_2026-04-15_170301_di3i3k.png",
+        "demo": "https://shireff.github.io/Vicodin/",
+        "git": "",
+        "isFeatured": false
+      },
+      {
+        "title": "SHOPPE E-Commerce",
+        "category": "ui/ux",
+        "desc": "Modern e-commerce web application that delivers a complete online shopping experience through a responsive and visually engaging interface. The project features structured product pages, shopping cart functionality, and optimized user flows that enhance browsing and purchasing efficiency. It demonstrates the use of modern front-end technologies and UI/UX principles to build scalable, high-performance online store solutions aligned with real-world e-commerce standards.",
+        "img": "https://res.cloudinary.com/dhz0pkov6/image/upload/v1752314535/portfolio/kpnfsfrxasnyjn4jir17.png",
+        "demo": "https://shireff.github.io/SHOPPE-E-Commerce/",
+        "git": "",
+        "isFeatured": false
+      },
+      {
+        "title": "Charitee",
+        "category": "ui/ux",
+        "desc": "Charity-focused web application designed to provide an engaging and user-friendly platform for non-profit organizations. The project showcases dynamic sections for campaigns, donations, and events, enabling users to explore causes and contribute easily. It demonstrates the use of modern front-end technologies to build responsive interfaces that support fundraising, volunteer engagement, and awareness campaigns in real-world scenarios.",
+        "img": "https://res.cloudinary.com/dhz0pkov6/image/upload/v1776265425/portfolio/Screenshot_2026-04-15_170320_hunsq3.png",
+        "demo": "https://shireff.github.io/Charitee/",
+        "git": "",
+        "isFeatured": false
+      },
+      {
+        "title": "Capital Shop",
+        "category": "ui/ux",
+        "desc": "E-commerce web application that delivers a seamless online shopping experience through a responsive and user-friendly interface. The project features dynamic product listings, cart and checkout functionality, and an integrated admin system for managing orders and inventory. It demonstrates full-stack development by combining modern front-end design with robust back-end logic to build a scalable and real-world online store solution.",
+        "img": "https://res.cloudinary.com/dhz0pkov6/image/upload/v1752314514/portfolio/ejgkaypkrvqgwiej4jue.png",
+        "demo": "https://shireff.github.io/Capital-Shop",
+        "git": "",
+        "isFeatured": false
+      },
+      {
+        "title": "AI-MAX",
+        "category": "ui/ux",
+        "desc": "AI-powered web application that provides an interactive user experience by generating dynamic responses based on user input. The project demonstrates integration of modern front-end technologies with AI capabilities to build real-world intelligent applications.",
+        "img": "https://res.cloudinary.com/dhz0pkov6/image/upload/v1752314492/portfolio/tncp0a9vtk3ghynklgwe.png",
+        "demo": "https://shireff.github.io/AI-MAX",
+        "git": "",
+        "isFeatured": false
+      }
+    ],
+    "services": {
+      "en": [
+        {
+          "locale": "en",
+          "n": "01",
+          "title": "Frontend review",
+          "lead": "One week, fixed price. A senior read of your React or Next.js app before you spend on a rebuild.",
+          "points": [
+            "A written report of the top 10 issues, each with its cause, its impact and the fix",
+            "A 60-minute walkthrough of the report with your team",
+            "A fix plan split by week, so you can hand it to whoever does the work"
+          ],
+          "fit": "Your app is slow, tangled, or hard to extend, and nobody can say where the time goes.",
+          "order": 1
+        },
+        {
+          "locale": "en",
+          "n": "02",
+          "title": "Build sprint",
+          "lead": "Two weeks, one defined outcome, agreed before we start.",
+          "points": [
+            "A dashboard, a component library, a large Next.js feature, or a rescue of a stalled project",
+            "Pull requests in your repo, reviewable as they land",
+            "A status note twice a week and a written handover at the end"
+          ],
+          "fit": "You know what you need built and you need a senior to build it properly, now.",
+          "order": 2
+        },
+        {
+          "locale": "en",
+          "n": "03",
+          "title": "Retainer",
+          "lead": "Three days a week, senior frontend embedded in your product team.",
+          "points": [
+            "Architecture decisions: rendering strategy, state, tooling and code standards",
+            "Code review that keeps the codebase readable as the team grows",
+            "Features shipped in your team rhythm, not in a queue"
+          ],
+          "fit": "You have a product team and no senior frontend to own the decisions.",
+          "order": 3
+        },
+        {
+          "locale": "en",
+          "n": "04",
+          "title": "Arabic and RTL interfaces",
+          "lead": "For products that serve Arabic users and need the Arabic version done properly, not translated and patched.",
+          "points": [
+            "Right-to-left layout, mirrored icons, numbers and dates, Arabic typography",
+            "Forms, validation and error states that read correctly in both languages",
+            "Tested in Arabic and English before handover"
+          ],
+          "fit": "You are shipping to Egypt, the Gulf or any Arabic-speaking market, and the current Arabic version feels like an afterthought.",
+          "order": 4
+        }
+      ],
+      "ar": [
+        {
+          "locale": "ar",
+          "n": "01",
+          "title": "مراجعة frontend",
+          "lead": "أسبوع واحد، سعر ثابت. قراءة senior لتطبيق React أو Next.js قبل ما تصرف على إعادة بناء.",
+          "points": [
+            "تقرير مكتوب بأهم 10 مشاكل، كل واحدة بسببها وأثرها والإصلاح المقترح",
+            "مكالمة ساعة نمشي فيها على التقرير مع فريقك",
+            "خطة إصلاح مقسمة على أسابيع، تسلمها للي هينفذ"
+          ],
+          "fit": "تطبيقك بطيء أو متلخبط أو صعب يتطور، ومحدش عارف الوقت بيروح فين.",
+          "order": 1
+        },
+        {
+          "locale": "ar",
+          "n": "02",
+          "title": "سبرينت بناء",
+          "lead": "أسبوعين، مخرج واحد محدد، متفق عليه قبل ما نبدأ.",
+          "points": [
+            "لوحة تحكم، مكتبة components، ميزة Next.js كبيرة، أو إنقاذ مشروع متعطل",
+            "Pull requests في الريبو بتاعك، تتشاف وهي بتنزل",
+            "ملاحظة حالة مرتين في الأسبوع وتسليم مكتوب في الآخر"
+          ],
+          "fit": "عارف إنت عايز تبني إيه، ومحتاج senior يبنيه صح، دلوقتي.",
+          "order": 2
+        },
+        {
+          "locale": "ar",
+          "n": "03",
+          "title": "تعاقد مستمر",
+          "lead": "3 أيام في الأسبوع، مهندس frontend senior مدمج في فريق المنتج.",
+          "points": [
+            "قرارات معمارية: استراتيجية الـ rendering والـ state والـ tooling ومعايير الكود",
+            "Code review بيخلي الكود مقروء مع ما الفريق يكبر",
+            "ميزات بتطلع بإيقاع فريقك، مش في طابور"
+          ],
+          "fit": "عندك فريق منتج ومفيش senior frontend يشيل القرارات.",
+          "order": 3
+        },
+        {
+          "locale": "ar",
+          "n": "04",
+          "title": "واجهات عربية وRTL",
+          "lead": "لمنتجات بتخدم مستخدم عربي ومحتاجة النسخة العربية مظبوطة، مش مترجمة وملزوقة.",
+          "points": [
+            "اتجاه من اليمين لليسار، أيقونات معكوسة، أرقام وتواريخ، وتايبوغرافي عربي",
+            "فورمز ورسائل خطأ بتتقري صح في اللغتين",
+            "اختبار بالعربي والإنجليزي قبل التسليم"
+          ],
+          "fit": "بتنزل مصر أو الخليج أو أي سوق عربي، والنسخة العربية الحالية حاسس إنها زيادة.",
+          "order": 4
+        }
+      ]
+    },
+    "recommendations": [
+      {
+        "name": "Shimaa Mostafa",
+        "role": "",
+        "company": "LinkedIn Network",
+        "relationship": "",
+        "content": "Shireff  is a very committed one to deal with has the ability for attention to details",
+        "imageUrl": "https://res.cloudinary.com/dhz0pkov6/image/upload/v1775813329/portfolio/v1br3vfarazmzfv7pfbl.jpg",
+        "linkedinUrl": "https://www.linkedin.com/in/shimaa-mostafa-878a95230",
+        "date": "2026-04-10T09:28:50.878Z",
+        "isVerified": true
+      },
+      {
+        "name": "nada elsayed",
+        "role": "",
+        "company": "LinkedIn Network",
+        "relationship": "",
+        "content": "I am pleased to recommend Shireff Nady, a talented front-end developer with whom I had the pleasure of working during the Depi Scholarship program. Throughout our collaboration, he consistently demonstrated a strong command of modern front-end technologies, a keen eye for design, and a proactive, solutions-oriented mindset.",
+        "imageUrl": "https://res.cloudinary.com/dhz0pkov6/image/upload/v1775813330/portfolio/eehpyrbw6pdhxepies65.jpg",
+        "linkedinUrl": "https://www.linkedin.com/in/nada-elsayed-2981a3166",
+        "date": "2026-04-10T09:28:50.878Z",
+        "isVerified": true
+      },
+      {
+        "name": "Amira Abdelaziz",
+        "role": "",
+        "company": "LinkedIn Network",
+        "relationship": "",
+        "content": "Shireff is a highly passionate developer and tester with a strong commitment to excellence. His meticulous attention to detail and holistic approach to projects consistently result in well-structured, high-quality outcomes. He also demonstrates an impressive ability to grasp complex concepts quickly and is a dedicated learner who continuously seeks to expand his knowledge and skills.",
+        "imageUrl": "https://res.cloudinary.com/dhz0pkov6/image/upload/v1775813331/portfolio/sxu4amcqnj4zdvdoe1ia.jpg",
+        "linkedinUrl": "https://www.linkedin.com/in/amira-s-abdelaziz",
+        "date": "2026-04-10T09:28:50.878Z",
+        "isVerified": true
+      },
+      {
+        "name": "Ramy Mahana",
+        "role": "",
+        "company": "LinkedIn Network",
+        "relationship": "",
+        "content": "I had the pleasure of working with Eng. Shireff Nady on building a framework for testing web applications. He was responsible for most of the project’s foundation, which he developed with clean, well-structured code. Shireff is an exceptional team player — he made sure the codebase was clear and easy for everyone to understand, enabling smooth collaboration and ongoing development without any confusion.He’s always cooperative and ready to help team members troubleshoot and solve challenges. With his extensive experience as a front-end developer, Shireff brings both technical expertise and a collaborative spirit that make him a tremendous asset to any team.",
+        "imageUrl": "https://res.cloudinary.com/dhz0pkov6/image/upload/v1775813332/portfolio/sj9k4cqzjnnbc8wayxg0.jpg",
+        "linkedinUrl": "https://www.linkedin.com/in/ramy-mahana",
+        "date": "2026-04-10T09:28:50.878Z",
+        "isVerified": true
+      },
+      {
+        "name": "Yahia Mohamed",
+        "role": "",
+        "company": "LinkedIn Network",
+        "relationship": "",
+        "content": "I had the privilege of studying and collaborating with Shireff, and I was always impressed by his strong technical skills and problem-solving mindset. As a Front-End (or Full Stack) Developer, he consistently demonstrates deep knowledge of modern frameworks, clean coding practices, and a strong eye for detail in user interface design.Shireff is a dedicated professional who approaches every project with passion, precision, and a great sense of teamwork. I’m confident that his technical expertise and commitment to excellence will make him an invaluable asset to any organization.",
+        "imageUrl": "https://res.cloudinary.com/dhz0pkov6/image/upload/v1775813333/portfolio/xfhxj9mmiwhjgzjgxryi.jpg",
+        "linkedinUrl": "https://www.linkedin.com/in/yahia-mohamed-5282a7218",
+        "date": "2026-04-10T09:28:50.878Z",
+        "isVerified": true
+      },
+      {
+        "name": "Youstina Habil",
+        "role": "",
+        "company": "LinkedIn Network",
+        "relationship": "",
+        "content": "I'm thrilled to recommend shiref nady as a Senior Frontend Developer. I’ve had the pleasure of working with him and have always been impressed by his deep expertise in frontend technologies, attention to detail, and ability to turn complex UI challenges into elegant, user-friendly solutions He consistently deliver high-quality, maintainable code and collaborate seamlessly with both developers and designers. If you're looking for someone with strong technical skills, a great work ethic, and a passion for building exceptional user experiences, shiref would be an outstanding addition to any team.",
+        "imageUrl": "https://res.cloudinary.com/dhz0pkov6/image/upload/v1775813335/portfolio/cmpnu08uamrymvy6kn8b.jpg",
+        "linkedinUrl": "https://www.linkedin.com/in/youstina-habil-06574a245",
+        "date": "2026-04-10T09:28:50.878Z",
+        "isVerified": true
+      }
+    ],
+    "experiences": [
+      {
+        "company": "Instant",
+        "position": "Front-End Engineer & Technical Mentor",
+        "period": "July 2021 - November 2022",
+        "description": [
+          "Designed and delivered a React and JavaScript curriculum for 80+ developers, built around practical patterns: component design, state management and code that scales.",
+          "Reviewed 50+ student projects with structured feedback on architecture and code quality, then folded the mistakes that kept recurring back into the curriculum and the review process.",
+          "Ran workshops on state management, component structure and performance, teaching the reasoning behind senior-level decisions rather than the patterns alone."
+        ],
+        "technologies": [
+          "React",
+          "JavaScript",
+          "TypeScript",
+          "HTML",
+          "CSS",
+          "Redux"
+        ]
+      },
+      {
+        "company": "Appy",
+        "position": "Senior Front-End Engineer",
+        "period": "November 2022 - Present",
+        "description": [
+          "Fixed a serious performance problem by profiling for the real bottlenecks: unnecessary re-renders, slow data fetching, an oversized bundle. Moved heavy routes to SSR, added dynamic imports and SWR.",
+          "Introduced a testing strategy where regressions kept recurring: unit tests for logic, integration tests for components, Cypress for the main user flows. Regression bugs dropped by around 30% over two release cycles.",
+          "Built a shared component library with clear layout and interaction patterns, cutting feature development time by roughly 20% and making the product more consistent.",
+          "Moved API contract alignment with product and backend to before implementation, removing mid-sprint integration mismatches; it became standard for new features.",
+          "Own frontend technical decisions for the team (rendering strategy, tooling, code standards), review pull requests for maintainability and mentor junior engineers."
+        ],
+        "technologies": [
+          "React",
+          "Next.js",
+          "TypeScript",
+          "SWR",
+          "Redux Toolkit",
+          "Jest",
+          "React Testing Library",
+          "Cypress",
+          "Tailwind CSS"
+        ]
+      }
+    ]
+  }
+}
