@@ -29,14 +29,34 @@ const nextConfig: NextConfig = {
             key: "Link",
             value: [
               '</.well-known/api-catalog>; rel="api-catalog"',
+              '</.well-known/ai-catalog.json>; rel="ai-catalog"',
               '</.well-known/mcp/server-card.json>; rel="mcp-server-card"',
               '</.well-known/agent-skills/index.json>; rel="agent-skills"',
+              '</.well-known/search>; rel="search"; type="text/markdown"',
               '</api/markdown>; rel="alternate"; type="text/markdown"',
             ].join(", "),
           },
           {
             key: "Vary",
             value: "Accept",
+          },
+        ],
+      },
+      // AI Catalog manifest: its own media type, readable from any origin
+      {
+        source: "/.well-known/ai-catalog.json",
+        headers: [
+          {
+            key: "Content-Type",
+            value: "application/ai-catalog+json",
+          },
+          {
+            key: "Access-Control-Allow-Origin",
+            value: "*",
+          },
+          {
+            key: "Cache-Control",
+            value: "public, max-age=0, must-revalidate",
           },
         ],
       },
@@ -60,6 +80,10 @@ const nextConfig: NextConfig = {
   // Rewrite: serve markdown when Accept header contains text/markdown
   async rewrites() {
     return [
+      {
+        source: "/.well-known/search",
+        destination: "/api/agent-search",
+      },
       {
         source: "/",
         has: [{ type: "header", key: "accept", value: ".*text/markdown.*" }],

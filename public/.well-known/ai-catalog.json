@@ -1,0 +1,76 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Shireff Nady — Portfolio",
+    "identifier": "did:web:www.shireff.dev",
+    "documentationUrl": "https://www.shireff.dev/"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:www.shireff.dev:mcp:server-card",
+      "displayName": "Shireff Nady Portfolio MCP Server Card",
+      "type": "application/mcp-server-card+json",
+      "url": "https://www.shireff.dev/.well-known/mcp/server-card.json",
+      "description": "Server card for the portfolio MCP endpoint: projects, experiences and contact as tools and resources.",
+      "tags": ["portfolio", "mcp", "hire"],
+      "representativeQueries": [
+        "What MCP tools does Shireff Nady's portfolio expose?",
+        "How do I connect to the Shireff Nady portfolio MCP server?",
+        "Is there an MCP endpoint for this developer's projects and experience?"
+      ]
+    },
+    {
+      "identifier": "urn:air:www.shireff.dev:skills:index",
+      "displayName": "Shireff Nady Agent Skills Index",
+      "type": "application/agent-skills+json",
+      "url": "https://www.shireff.dev/.well-known/agent-skills/index.json",
+      "description": "Index of API-backed agent skills: get projects, get experiences, send a contact message.",
+      "tags": ["portfolio", "agent-skills", "api"],
+      "representativeQueries": [
+        "What agent skills does this portfolio publish?",
+        "How can an agent fetch Shireff Nady's projects?",
+        "Which endpoint sends a message to Shireff Nady?"
+      ]
+    },
+    {
+      "identifier": "urn:air:www.shireff.dev:api:catalog",
+      "displayName": "Shireff Nady API Catalog",
+      "type": "application/linkset+json",
+      "url": "https://www.shireff.dev/.well-known/api-catalog",
+      "description": "Linkset pointing at the portfolio API: service description, documentation and health status.",
+      "tags": ["portfolio", "api", "linkset"],
+      "representativeQueries": [
+        "Where is the documentation for this portfolio's API?",
+        "What is the status endpoint for api.shireff.dev?",
+        "Which services does the Shireff Nady site expose?"
+      ]
+    },
+    {
+      "identifier": "urn:air:www.shireff.dev:search:agent-search",
+      "displayName": "Shireff Nady Site Search",
+      "type": "text/markdown",
+      "url": "https://www.shireff.dev/.well-known/search?q={query}",
+      "description": "Search over the site's own content (pages, projects, experience, services), answered in markdown.",
+      "tags": ["portfolio", "search", "markdown"],
+      "representativeQueries": [
+        "Which React projects has Shireff Nady built?",
+        "What frontend services does Shireff Nady offer?",
+        "Where has Shireff Nady worked and for how long?",
+        "How do I contact Shireff Nady about a frontend project?"
+      ]
+    },
+    {
+      "identifier": "urn:air:www.shireff.dev:docs:markdown",
+      "displayName": "Shireff Nady Pages as Markdown",
+      "type": "text/markdown",
+      "url": "https://www.shireff.dev/api/markdown?path=/",
+      "description": "Every page of the site as markdown, chosen with Accept: text/markdown on the page URL.",
+      "tags": ["portfolio", "markdown", "llm"],
+      "representativeQueries": [
+        "Give me this portfolio page as markdown instead of HTML.",
+        "What does Shireff Nady's homepage say, in plain text?",
+        "Fetch the experience page as markdown."
+      ]
+    }
+  ]
+}

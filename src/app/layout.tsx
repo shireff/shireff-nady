@@ -84,6 +84,12 @@ export const metadata: Metadata = {
     "msapplication-TileColor": "#02040a",
     "msapplication-TileImage": "/fav/ms-icon-144x144.png",
     "msapplication-config": "/fav/browserconfig.xml",
+    // Agent discovery: where to search this site, and how
+    "agent:endpoint": `${siteConfig.url}/.well-known/search?q={query}`,
+    "agent:method": "GET",
+    "agent:instructions":
+      "Search this site's own content (pages, projects, work experience, services) by calling the endpoint with q=<your query>. It answers in markdown. Every page also answers in markdown when requested with Accept: text/markdown.",
+    "agent:documentation": `${siteConfig.url}/.well-known/ai-catalog.json`,
   },
   authors: [{ name: siteConfig.author.name, url: siteConfig.url }],
   creator: siteConfig.author.name,
