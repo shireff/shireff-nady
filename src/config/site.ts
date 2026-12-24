@@ -90,7 +90,7 @@ export const siteConfig = {
     heroImageUrl:
       "https://res.cloudinary.com/dhz0pkov6/image/upload/v1768223813/portfolio/photo_5992549228963630140_y_f89mhv.jpg",
     resume:
-      "https://drive.google.com/file/d/1w70UwCSqgb6EuiuF46PKdkubQoRWbeGm/view?usp=sharing",
+      "https://drive.google.com/file/d/1iGPqSfMNhMOYSyg6HmQ0hewkykzoIR8V/view",
   },
   personalImages: [
     {
@@ -126,4 +126,3 @@ export const siteConfig = {
 };
 
 export type SiteConfig = typeof siteConfig;
-
