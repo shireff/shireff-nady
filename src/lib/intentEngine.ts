@@ -185,8 +185,8 @@ export function buildResponse(
   if (/(reference|references|recommend|recommendation|testimonial|former colleague|colleague|رشحه|رشحوني|توصية|توصيات|ريفرنس)/i.test(input)) {
     const topic = "references";
     const text = lang === "en"
-      ? "Recommendations from people Shireff has worked with are on the Recommendations page of this site, /recommendations, in their own words. For a reference he can put you in touch directly: email shireffn369@gmail.com."
-      : "توصيات الناس اللي اشتغل معاهم موجودة في صفحة Recommendations في الموقع على /recommendations، بكلامهم هم. ولو عايز ريفرنس مباشر، ابعت على shireffn369@gmail.com وهو يوصلك بيهم.";
+      ? "Recommendations from people Shireff has worked with are on the Recommendations page of this site, /recommendations, in their own words. For a reference he can put you in touch directly: email support@shireff.dev."
+      : "توصيات الناس اللي اشتغل معاهم موجودة في صفحة Recommendations في الموقع على /recommendations، بكلامهم هم. ولو عايز ريفرنس مباشر، ابعت على support@shireff.dev وهو يوصلك بيهم.";
     return { language: lang, text, topic, options: getOptions(topic) };
   }
 
@@ -194,8 +194,8 @@ export function buildResponse(
   if (/(\bcontact\b|\bemail\b|whatsapp|\breach\b|in touch|\bhire\b|تواصل|ايميل|إيميل|واتساب|جيميل|كلمني)/i.test(input)) {
     const topic = "contact";
     const text = lang === "en"
-      ? "You can reach Shireff at shireffn369@gmail.com, on WhatsApp at +201274068946, or through the contact form at /contact on this site. Email is the fastest."
-      : "تقدر تتواصل مع شريف على الإيميل shireffn369@gmail.com، أو واتساب على +201274068946، أو من فورم التواصل على /contact. الإيميل أسرع طريقة.";
+      ? "You can reach Shireff at support@shireff.dev, on WhatsApp at +201274068946, or through the contact form at /contact on this site. Email is the fastest."
+      : "تقدر تتواصل مع شريف على الإيميل support@shireff.dev، أو واتساب على +201274068946، أو من فورم التواصل على /contact. الإيميل أسرع طريقة.";
     return { language: lang, text, topic, options: getOptions(topic) };
   }
 
@@ -203,8 +203,8 @@ export function buildResponse(
   if (/(\bavailable\b|availability|freelance|full.?time|remote|relocat|contract|looking for a job|\bvisa\b|\bbased\b|\bwhere\b|dubai|دبي|gulf|خليج|in egypt|from egypt|another country|متاح|فريلانس|فريلانسر|وظيفة|ريموت|تأشيرة|فيزا|بره مصر|في مصر|مقره|فين)/i.test(input)) {
     const topic = "availability";
     const text = lang === "en"
-      ? "Shireff is open to full-time roles and to freelance projects. He is based in Fayoum, Egypt and works remotely, and he can also work on-site in Egypt. On roles abroad, his position is that he is open to on-site roles in the Gulf where the employer sponsors the visa. That is his stance on the kind of role he will take, not a promise to relocate. For anything concrete, email shireffn369@gmail.com."
-      : "شريف متاح لشغل full-time وللفريلانس. مقره في الفيوم في مصر ويشتغل ريموت، ويقدر كمان يشتغل أون سايت في مصر. بالنسبة للشغل بره مصر، موقفه إنه منفتح على وظايف أون سايت في الخليج لو الشركة هي اللي تتعامل مع التأشيرة. ده موقفه من نوع الوظيفة اللي يقبلها، مش وعد بالسفر. لأي تفاصيل، ابعت على shireffn369@gmail.com.";
+      ? "Shireff is open to full-time roles and to freelance projects. He is based in Fayoum, Egypt and works remotely, and he can also work on-site in Egypt. On roles abroad, his position is that he is open to on-site roles in the Gulf where the employer sponsors the visa. That is his stance on the kind of role he will take, not a promise to relocate. For anything concrete, email support@shireff.dev."
+      : "شريف متاح لشغل full-time وللفريلانس. مقره في الفيوم في مصر ويشتغل ريموت، ويقدر كمان يشتغل أون سايت في مصر. بالنسبة للشغل بره مصر، موقفه إنه منفتح على وظايف أون سايت في الخليج لو الشركة هي اللي تتعامل مع التأشيرة. ده موقفه من نوع الوظيفة اللي يقبلها، مش وعد بالسفر. لأي تفاصيل، ابعت على support@shireff.dev.";
     return { language: lang, text, topic, options: getOptions(topic) };
   }
 
@@ -212,8 +212,8 @@ export function buildResponse(
   if (/(\brate\b|rates|price|pricing|salary|cost|budget|charge|charges|how much|سعر|أسعار|اسعار|تكلفة|راتب|ميزانية|فلوس|بياخد كام|بكام)/i.test(input)) {
     const topic = "rates";
     const text = lang === "en"
-      ? "Shireff does not publish rates or a salary figure, and I will not guess one. Send the scope, the timeline and the role to shireffn369@gmail.com and he will come back with a number."
-      : "شريف مش بينشر أسعار ولا أرقام رواتب، وأنا مش هخمّن. ابعت تفاصيل الشغل والمدة والوظيفة على shireffn369@gmail.com وهو هيرجعلك برقم.";
+      ? "Shireff does not publish rates or a salary figure, and I will not guess one. Send the scope, the timeline and the role to support@shireff.dev and he will come back with a number."
+      : "شريف مش بينشر أسعار ولا أرقام رواتب، وأنا مش هخمّن. ابعت تفاصيل الشغل والمدة والوظيفة على support@shireff.dev وهو هيرجعلك برقم.";
     return { language: lang, text, topic, options: getOptions(topic) };
   }
 
@@ -221,8 +221,8 @@ export function buildResponse(
   if (/(\bcv\b|\bresume\b|سيرة|سيره|السيفي|السي في)/i.test(input)) {
     const topic = "cv";
     const text = lang === "en"
-      ? "The MY RESUME button at the top of this site opens Shireff's CV. If you need it sent directly, email shireffn369@gmail.com and he will send the PDF."
-      : "زرار MY RESUME في أول الموقع بيفتح السيرة الذاتية. ولو عايزها تتبعتلك مباشرة، ابعت على shireffn369@gmail.com وهو هيبعتلك الـ PDF.";
+      ? "The MY RESUME button at the top of this site opens Shireff's CV. If you need it sent directly, email support@shireff.dev and he will send the PDF."
+      : "زرار MY RESUME في أول الموقع بيفتح السيرة الذاتية. ولو عايزها تتبعتلك مباشرة، ابعت على support@shireff.dev وهو هيبعتلك الـ PDF.";
     return { language: lang, text, topic, options: getOptions(topic) };
   }
 
@@ -364,13 +364,12 @@ export function buildResponse(
   return {
     language: lang,
     text: lang === "en"
-      ? "I don't have that in Shireff's own records, so I won't guess. What I can tell you: he is a Senior Front-End Engineer at Appy, he builds with React, Next.js and TypeScript, and his projects, experience and recommendations are all on this site. For anything else, email shireffn369@gmail.com."
-      : "الحاجة دي مش موجودة في سجلات شريف نفسه، فمش هخمّن. اللي أقدر أقوله: هو سينيور فرونت إند في Appy، بيبني بـ React وNext.js وTypeScript، ومشاريعه وخبراته وتوصياته كلها على الموقع. ولأي حاجة تانية ابعت على shireffn369@gmail.com.",
+      ? "I don't have that in Shireff's own records, so I won't guess. What I can tell you: he is a Senior Front-End Engineer at Appy, he builds with React, Next.js and TypeScript, and his projects, experience and recommendations are all on this site. For anything else, email support@shireff.dev."
+      : "الحاجة دي مش موجودة في سجلات شريف نفسه، فمش هخمّن. اللي أقدر أقوله: هو سينيور فرونت إند في Appy، بيبني بـ React وNext.js وTypeScript، ومشاريعه وخبراته وتوصياته كلها على الموقع. ولأي حاجة تانية ابعت على support@shireff.dev.",
     topic: "grounded",
     options: getOptions("fallback"),
   };
 }
-
 
 
 
