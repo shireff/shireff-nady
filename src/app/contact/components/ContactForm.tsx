@@ -59,7 +59,7 @@ export default function ContactForm() {
                 data.message,
             ].join('\n');
             setFallbackHref(
-                `mailto:shireffn369@gmail.com?subject=${encodeURIComponent('Project enquiry from your site')}&body=${encodeURIComponent(mailBody)}`
+                `mailto:support@shireff.dev?subject=${encodeURIComponent('Project enquiry from your site')}&body=${encodeURIComponent(mailBody)}`
             );
             
             // Check if it's a validation error
@@ -284,4 +284,3 @@ export default function ContactForm() {
         </div>
     );
 }
-
