@@ -20,7 +20,7 @@ export const siteConfig = {
   author: {
     name: "Shireff Nady",
     alternateName: ["Shireff", "شريف نادي", "شريف نادى"],
-    email: "shireffn369@gmail.com",
+    email: "support@shireff.dev",
     phone: "+201274068946",
     whatsapp: "+201274068946",
     location: "Egypt",
