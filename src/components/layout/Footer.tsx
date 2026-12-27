@@ -21,7 +21,7 @@ export default function Footer() {
                 <Linkedin size={20} />
               </a>
 
-              <a href="mailto:shireffn369@gmail.com" target='_blank' aria-label="Email Contact"
+              <a href="mailto:support@shireff.dev" target='_blank' aria-label="Email Contact"
                 className="p-2 glass-card hover:bg-white/10 text-zinc-400 hover:text-white transition-all">
                 <Mail size={20} />
               </a>
