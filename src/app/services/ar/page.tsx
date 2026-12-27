@@ -160,11 +160,11 @@ export default async function ServicesArPage() {
             تواصل معايا
           </Link>
           <a
-            href="mailto:shireffn369@gmail.com"
+            href="mailto:support@shireff.dev"
             className="px-8 py-4 rounded-xl glass-card text-zinc-300 text-xs font-black uppercase tracking-[0.2em] hover:text-white transition-colors"
             dir="ltr"
           >
-            shireffn369@gmail.com
+            support@shireff.dev
           </a>
         </div>
       </div>
